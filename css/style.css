@@ -371,6 +371,7 @@ ul { margin: 0; padding: 0; }
 .offer-price { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--text); line-height: 1; }
 .offer-ref { font-size: .86rem; color: var(--muted); }
 .offer-ref s { text-decoration-thickness: 1px; }
+.offer-avail { margin: auto 0 0; font-size: .86rem; color: var(--muted); }
 .offer-multi { display: grid; gap: 8px; margin-top: auto; }
 .offer-multi .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding-top: 8px; border-top: 1px dashed var(--line); font-size: .92rem; }
 .offer-multi .row b { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; white-space: nowrap; }
@@ -392,7 +393,7 @@ ul { margin: 0; padding: 0; }
 @media (max-width: 599px) { .xmas-ctas .btn { flex: 1 1 100%; } }
 @media (min-width: 900px) { .xmas-grid { grid-template-columns: .9fr 1.1fr; } }
 
-/* ---------- Black Friday (stagionale: togliere a fine promozione) ---------- */
+/* ---------- Promozione in apertura (stagionale: ora sconti fino al 27/12/2026) ---------- */
 .bf {
     position: relative; overflow: hidden;
     padding: calc(var(--nav-h) + clamp(18px, 3.5vw, 40px)) 0 clamp(48px, 7vw, 84px);
@@ -401,18 +402,24 @@ ul { margin: 0; padding: 0; }
     border-bottom: 1px solid rgba(214,178,110,.22);
 }
 .bf-grid { display: grid; gap: clamp(26px, 4vw, 44px); align-items: center; }
-.bf-visual { width: min(100%, 540px); justify-self: center; }
+.bf-visual { width: min(100%, 480px); justify-self: center; }
 .bf-media { position: relative; display: block; width: 100%; padding: 0; border: 1px solid rgba(214,178,110,.45); border-radius: 16px; overflow: hidden; background: var(--ink-2); cursor: zoom-in; box-shadow: 0 28px 70px -24px rgba(0,0,0,.85); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
 .bf-media:hover { transform: translateY(-3px); box-shadow: 0 34px 80px -24px rgba(0,0,0,.9), 0 0 0 1px rgba(214,178,110,.6); }
-.bf-media img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.bf-media img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
 .bf-copy { max-width: 560px; }
 .bf-copy .display { margin-bottom: .9rem; }
 .bf-copy .lead strong { color: var(--gold); font-weight: 600; }
+.bf-list { list-style: none; margin: 0 0 1.3rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bf-list li { display: flex; flex-direction: column; gap: 4px; padding: 14px 10px; text-align: center; border: 1px solid rgba(214,178,110,.4); border-radius: 12px; background: rgba(214,178,110,.06); }
+.bf-list b { font-family: var(--font-display); font-size: clamp(1.25rem, 3.6vw, 1.7rem); font-weight: 600; line-height: 1.05; color: var(--gold); white-space: nowrap; }
+.bf-list b i { font-style: normal; }
+@media (max-width: 599px) { .bf-list { gap: 8px; } .bf-list li { padding: 12px 6px; } .bf-list b i { display: block; } }
+.bf-list span { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--on-dark-muted); }
 .bf-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.6rem; }
 .bf-note { margin: 1.2rem 0 0; font-size: .8rem; line-height: 1.55; color: var(--on-dark-muted); opacity: .85; }
 @media (max-width: 599px) { .bf-ctas .btn { flex: 1 1 100%; } }
-@media (min-width: 900px) { .bf-grid { grid-template-columns: minmax(0, 540px) 1fr; } }
-/* La sezione Black Friday sta sopra la vetrina: la vetrina non deve più lasciare spazio alla barra */
+@media (min-width: 900px) { .bf-grid { grid-template-columns: minmax(0, 480px) 1fr; } }
+/* La sezione promozionale sta sopra la vetrina: la vetrina non deve più lasciare spazio alla barra */
 .bf + .hero { padding-top: clamp(56px, 8vw, 96px); }
 @media (min-width: 900px) { .bf + .hero { min-height: 0; } }
 
