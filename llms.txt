@@ -14,7 +14,7 @@
 - I clienti lodano la gentilezza e la disponibilità del personale, l’assortimento di grandi marche e i prezzi scontati. Testi completi in https://www.grandifirmedifuca.it/llms-full.txt e nella sezione «Dicono di noi» della home.
 
 ## Pagine principali
-- [Home](https://www.grandifirmedifuca.it/): sconti di Natale fino al 27 dicembre 2026 (30% + 20% e 50% + 20% su tanti articoli, 70% su alcuni capi, in negozio), novità Guess, vetrina, offerte del momento, marchi, collezioni per età, negozi, domande frequenti, contatti
+- [Home](https://www.grandifirmedifuca.it/): sconti di Natale fino al 27 dicembre 2026 (30% + 20% e 50% + 20% su tanti articoli, 70% su alcuni capi, in negozio), novità Guess, piumini Blauer scontati del 30%, vetrina, offerte del momento, marchi, collezioni per età, negozi, domande frequenti, contatti
 - [Gift card](https://www.grandifirmedifuca.it/gift-card.html): buono regalo digitale da 10 a 500 €, pagamento online con Stripe, consegna via email, valido 12 mesi in entrambi i negozi
 - [Carta fedeltà](https://www.grandifirmedifuca.it/fidelity.html): registrazione gratuita, tessera digitale con codice QR, punti a ogni acquisto e buono al raggiungimento della soglia
 - [Privacy Policy](https://www.grandifirmedifuca.it/privacy-policy.html) · [Cookie Policy](https://www.grandifirmedifuca.it/cookie-policy.html) · [Termini di Servizio](https://www.grandifirmedifuca.it/terms-of-service.html)
