@@ -14,3 +14,7 @@ resources/
 # Codici e chiavi di accesso: mai nel repository (è pubblico)
 sicurezza/
 *recovery-codes*
+
+# Impostazioni locali di lavoro
+.claude/
+__pycache__/
