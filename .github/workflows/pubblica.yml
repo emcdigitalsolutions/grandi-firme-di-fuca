@@ -1,0 +1,47 @@
+name: Pubblica il sito
+# A ogni salvataggio dal pannello e ogni notte (così promozioni e offerte compaiono e scadono da sole).
+# Se un controllo fallisce non si pubblica nulla: online resta la versione precedente.
+on:
+  push:
+    branches: [main, 'prova/**']   # sugli altri rami solo i controlli, senza pubblicare
+  schedule:
+    - cron: '10 23 * * *'   # 00:10 in Italia con l'ora solare, 01:10 con quella legale
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pubblica-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  HUGO: 0.166.0
+  IMPRONTA: 0e39b901e3f919f1daae05c8ff64f0c14c8a348ef46886d63f8e6d1bb2653885
+jobs:
+  prepara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Installa Hugo
+        run: |
+          curl -fsSL --retry 3 -o /tmp/hugo.tgz "https://github.com/gohugoio/hugo/releases/download/v${HUGO}/hugo_extended_${HUGO}_linux-amd64.tar.gz"
+          echo "${IMPRONTA}  /tmp/hugo.tgz" | sha256sum -c -
+          mkdir -p "$HOME/hugo" && tar -xzf /tmp/hugo.tgz -C "$HOME/hugo" && echo "$HOME/hugo" >> "$GITHUB_PATH"
+      - name: Costruisce il sito
+        run: hugo --gc --cleanDestinationDir
+      - name: Controlla il sito
+        run: node strumenti/verifica.mjs public
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: public }
+  pubblica:
+    needs: prepara
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.p.outputs.page_url }}" }
+    steps:
+      - id: p
+        uses: actions/deploy-pages@v5

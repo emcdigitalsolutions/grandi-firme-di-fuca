@@ -1,0 +1,1 @@
+{{- $o := slice }}{{ range sort (where site.RegularPages "Section" "notizie") "Params.data" "desc" }}{{ if partial "attivo.html" .Params }}{{ $o = $o | append . }}{{ end }}{{ end }}{{ return first 6 $o -}}

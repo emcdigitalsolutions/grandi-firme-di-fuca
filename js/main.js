@@ -1,6 +1,6 @@
 /* ==========================================================================
    Grandi Firme di Fucà — script del sito (vanilla, nessuna libreria)
-   Navigazione, comparse allo scroll, carosello offerte, lightbox, notizie.
+   Navigazione, comparse allo scroll, caroselli, lightbox, contenuti a scadenza.
    ========================================================================== */
 (function () {
     'use strict';
@@ -24,12 +24,12 @@
         var year = String(new Date().getFullYear());
         doc.querySelectorAll('.js-year').forEach(function (el) { el.textContent = year; });
 
+        initScadenze();
         initLazy();
         initNav();
         initReveal();
         initCarousels();
         initLightbox();
-        initNews();
         initBackToTop();
     });
 
@@ -269,30 +269,17 @@
         }, { passive: true });
     }
 
-    /* ---------- Notizie da data/notizie.json (gestite dal pannello admin) ---------- */
-    function initNews() {
-        var grid = doc.getElementById('news-grid');
-        var section = doc.getElementById('news');
-        if (!grid || !section) return;
-        var hide = function () { section.hidden = true; };
-        fetch('data/notizie.json', { cache: 'no-cache' })
-            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-            .then(function (list) {
-                if (!Array.isArray(list) || !list.length) return hide();
-                grid.innerHTML = list.map(function (n) {
-                    var link = '';
-                    if (n.links && n.links.length && /^https?:\/\//i.test(n.links[0].url || '')) {
-                        link = '<a class="news-link" href="' + escapeHtml(n.links[0].url) + '" target="_blank" rel="noopener">' +
-                            escapeHtml(n.links[0].testo || 'Scopri di più') +
-                            ' <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>';
-                    }
-                    return '<article class="news-card">' +
-                        (n.data ? '<span class="news-date">' + escapeHtml(n.data) + '</span>' : '') +
-                        '<h3>' + escapeHtml(n.titolo) + '</h3>' +
-                        '<p>' + escapeHtml(n.descrizione) + '</p>' + link + '</article>';
-                }).join('');
-            })
-            .catch(hide);
+    /* ---------- Contenuti a scadenza (data-fino="2026-12-27"): spariscono il giorno dopo ----------
+       Il sito si rigenera ogni notte e li toglie già; questo è il paracadute se una notte saltasse. */
+    function initScadenze() {
+        var oggi;
+        try { oggi = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(new Date()); } catch (e) { return; }
+        doc.querySelectorAll('[data-fino]').forEach(function (el) {
+            if (el.getAttribute('data-fino') < oggi) el.remove();
+        });
+        doc.querySelectorAll('.vetrina').forEach(function (s) { if (!s.querySelector('.offer')) s.hidden = true; });
+        var news = doc.getElementById('news');
+        if (news && !news.querySelector('.news-card')) news.hidden = true;
     }
 
     /* ---------- Torna su ---------- */

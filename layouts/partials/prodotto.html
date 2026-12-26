@@ -1,0 +1,34 @@
+{{- /* Scheda di un prodotto nel carosello */ -}}
+{{- $p := .p -}}{{- $f := partial "foto.html" (dict "f" $p.foto "chi" $p.nome) -}}
+{{- $larga := gt $f.w $f.h -}}
+{{- $nome := printf "%s · %s" $p.marca $p.nome -}}
+{{- $alt := $p.foto_descrizione | default (printf "%s %s" $p.marca $p.nome) -}}
+{{- $sc := partial "sconto.html" $p -}}
+{{- $did := "Disponibile in negozio a Grotte e Racalmuto: chiedici la taglia" -}}
+{{- if $p.varianti -}}
+  {{- $r := slice }}{{ range $p.varianti }}{{ $t := printf "%s: %s" .nome (partial "euro.html" .prezzo) }}{{ if partial "sconto.html" . }}{{ $t = printf "%s anziché %s" $t (partial "euro.html" .prezzo_prima) }}{{ end }}{{ $r = $r | append $t }}{{ end }}{{ $did = delimit $r " · " -}}
+{{- else if $p.prezzo -}}
+  {{- $did = partial "euro.html" $p.prezzo }}{{ if $sc }}{{ $did = printf "%s anziché %s (%s)" $did (partial "euro.html" $p.prezzo_prima) $sc }}{{ end }}{{ $did = printf "%s, in negozio fino a esaurimento scorte" $did -}}
+{{- end -}}
+{{- with $p.taglia }}{{ $did = printf "Taglia %s, %s" . (cond (hasPrefix $did "Disponibile") "in negozio a Grotte e Racalmuto" $did) }}{{ end }}
+                {{ $fino := partial "giorno.html" $p.al }}<article class="offer{{ if $larga }} wide{{ end }}" aria-roledescription="scheda" aria-label="{{ .i }} di {{ .n }}"{{ with $fino }} data-fino="{{ . }}"{{ end }}>
+                    <button class="offer-media" type="button" data-lb="{{ .gruppo }}" data-full="{{ $f.piena }}" data-w="{{ $f.w }}" data-h="{{ $f.h }}" data-alt="{{ $alt }}" data-title="{{ $nome }}" data-caption="{{ $did }}" aria-label="Ingrandisci: {{ $nome }}">
+                        {{ partial "immagine.html" (dict "f" $f "alt" $alt "taglio" $p.taglio "sizes" (cond $larga "(min-width: 700px) 520px, 88vw" (cond .tre "(min-width: 1000px) 400px, (min-width: 700px) 330px, 78vw" "(min-width: 700px) 330px, 78vw"))) }}
+                        <span class="offer-zoom">{{ partial "ico.html" "expand" }}</span>
+                    </button>
+                    <div class="offer-body">
+                        <span class="offer-brand">{{ $p.marca }}</span>
+                        <h3 class="offer-name">{{ $p.nome }}</h3>
+                        {{- with $p.taglia }}
+                        <p class="offer-size">Taglia {{ . }}</p>
+                        {{- end }}
+                        {{- if $p.varianti }}
+                        <div class="offer-multi">{{ range $p.varianti }}<div class="row"><span>{{ .nome }}{{ if partial "sconto.html" . }}<small>Prezzo di riferimento <s>{{ partial "euro.html" .prezzo_prima }}</s></small>{{ end }}</span><b>{{ partial "euro.html" .prezzo }}</b></div>{{ end }}</div>
+                        {{- else if $p.prezzo }}
+                        <p class="offer-prices"><span class="offer-price">{{ partial "euro.html" $p.prezzo }}</span>{{ if $sc }}<span class="offer-ref">Prezzo di riferimento <s>{{ partial "euro.html" $p.prezzo_prima }}</s> · {{ $sc }}</span>{{ end }}</p>
+                        {{- else }}
+                        <p class="offer-avail">In negozio{{ if not $p.taglia }} · chiedi la taglia{{ end }}</p>
+                        {{- end }}
+                    </div>
+                </article>
+{{- /**/ -}}

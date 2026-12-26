@@ -1,0 +1,21 @@
+{{- with hugo.Data.stagione }}{{ if and .attivo (partial "attivo.html" .) }}{{ $f := partial "foto.html" (dict "f" .foto "chi" "riquadro stagionale") }}
+    {{ $fino := partial "giorno.html" .al }}<section class="section on-dark xmas" id="stagione" aria-labelledby="stagione-title"{{ with $fino }} data-fino="{{ . }}"{{ end }}>
+        <div class="container xmas-grid">
+            <figure class="xmas-visual reveal">
+                <a href="{{ $f.piena }}" target="_blank" rel="noopener" aria-label="Apri la foto a grandezza piena">
+                    {{ partial "immagine.html" (dict "f" $f "alt" (.foto_descrizione | default .titolo) "sizes" "(min-width: 900px) 460px, 88vw") }}
+                </a>
+            </figure>
+            <div class="xmas-copy reveal" style="--d:.1s">
+                {{ with .etichetta }}<p class="eyebrow">{{ . }}</p>{{ end }}
+                <h2 id="stagione-title" class="display">{{ .titolo }}{{ with .titolo_oro }} <em>{{ . }}</em>{{ end }}</h2>
+                {{ with .introduzione }}<p class="lead">{{ . | $.page.RenderString }}</p>{{ end }}
+                {{ with .testo }}{{ . | $.page.RenderString (dict "display" "block") }}{{ end }}
+                <div class="xmas-ctas">
+                    <a href="gift-card.html" class="btn btn-gold">{{ partial "ico.html" "gift" }} Regala una gift card</a>
+                    <a href="#negozi" class="btn btn-ghost">Vieni in negozio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{{- end }}{{ end -}}

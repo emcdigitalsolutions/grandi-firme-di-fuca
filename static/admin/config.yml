@@ -1,0 +1,320 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.23.0/schema/sveltia-cms.json
+# Pannello del sito (Sveltia CMS). REGOLA: ogni campo presente nei file di content/ e data/ va
+# dichiarato qui, anche nascosto, altrimenti si perde al primo salvataggio.
+backend:
+  name: github
+  repo: emcdigitalsolutions/grandi-firme-di-fuca
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    create: "Pannello, nuovo contenuto in {{collection}}: {{slug}}"
+    update: "Pannello, modifica in {{collection}}: {{slug}}"
+    delete: "Pannello, eliminato da {{collection}}: {{slug}}"
+    uploadMedia: "Pannello, foto caricata: {{path}}"
+    deleteMedia: "Pannello, foto eliminata: {{path}}"
+
+site_url: https://www.grandifirmedifuca.it
+display_url: https://www.grandifirmedifuca.it
+logo_url: /apple-touch-icon.png
+app_title: Grandi Firme di Fucà
+media_folder: images
+public_folder: /images
+slug: { encoding: ascii, clean_accents: true, sanitize_replacement: "-", maxlength: 70, timezone: local }
+output: { omit_empty_optional_fields: true }
+editor: { preview: false, assistant: false }
+media_libraries:
+  stock_assets: false       # niente archivi di foto generiche né immagini create: solo foto vere del negozio
+  image_creation: false
+  default:
+    config:
+      max_file_size: 26214400
+      slugify_filename: true
+      transformations:      # riduce le foto e toglie i dati nascosti (per esempio il luogo dello scatto)
+        raster_image: { format: webp, quality: 86, width: 1600, height: 1600 }
+
+fieldsets:
+  periodo:
+    - { name: dal, label: "Mostra dal", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false, hint: "Lascia vuoto per pubblicare subito. Con una data futura compare da sola quel giorno." }
+    - { name: al, label: "Mostra fino al", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false, hint: "Ultimo giorno compreso: poi sparisce da sola dal sito." }
+  prezzi:
+    - { name: prezzo, label: "Prezzo di vendita (€)", widget: number, value_type: float, min: 0, step: -1, required: false, hint: "Es. 79,95. Se lo lasci vuoto si legge «chiedi la taglia»." }
+    - { name: prezzo_prima, label: "Prezzo prima dello sconto (€)", widget: number, value_type: float, min: 0, step: -1, required: false, hint: "Per legge è il prezzo più basso praticato nei 30 giorni prima della promozione. La percentuale di sconto si calcola da sola." }
+
+collections:
+  # ------------------------------------------------------------- PROMOZIONI
+  - name: promozioni
+    label: "Promozioni"
+    label_singular: "Promozione"
+    icon: sell
+    description: "La grande promozione che apre il sito (saldi, Black Friday, Natale). Se ce n'è più di una in corso si vede quella iniziata per ultima."
+    folder: content/promozioni
+    create: true
+    slug: "{{title}}"
+    summary: "{{title}} {{titolo_oro}}"
+    thumbnail: locandina
+    sortable_fields: { fields: [dal, title], default: { field: dal, direction: descending } }
+    fields:
+      - { name: title, label: "Titolo", widget: string, hint: "Es. «Saldi invernali»" }
+      - { name: titolo_oro, label: "Seconda parte del titolo, in oro", widget: string, required: false, hint: "Es. «fino al 70%»" }
+      - { name: etichetta, label: "Scritta piccola sopra il titolo", widget: string, required: false, hint: "Es. «Fino al 27 dicembre»" }
+      - { name: locandina, label: "Locandina o foto", widget: image, choose_url: false, media_folder: "/images/caricate", public_folder: "/images/caricate" }
+      - { name: locandina_descrizione, label: "Che cosa si vede nella locandina", widget: string, required: false, hint: "Una frase per chi non vede l'immagine e per Google." }
+      - name: sconti
+        label: "Riquadri con gli sconti"
+        label_singular: "riquadro"
+        widget: list
+        required: false
+        max: 3
+        summary: "{{fields.valore}} {{fields.testo}}"
+        fields:
+          - { name: valore, label: "Sconto", widget: string, hint: "Es. 50%" }
+          - { name: ulteriore, label: "Ulteriore sconto", widget: string, required: false, hint: "Es. 20%: si legge «50% + 20%»" }
+          - { name: testo, label: "Su cosa", widget: string, hint: "Es. «su tanti articoli»" }
+      - { name: testo, label: "Testo", widget: text, required: false, hint: "Per il **grassetto** metti due asterischi prima e dopo." }
+      - { name: nota, label: "Condizioni, in piccolo", widget: text, required: false, default: "Promozione valida in negozio fino a esaurimento scorte. Gli sconti si calcolano sul prezzo più basso praticato nei 30 giorni precedenti la promozione." }
+      - { include: periodo }
+
+  # --------------------------------------------------------------- VETRINE
+  - name: vetrine
+    label: "Vetrine di prodotti"
+    label_singular: "Vetrina"
+    icon: checkroom
+    description: "Gruppi di prodotti con foto e prezzi che scorrono nella home: «Guess in negozio», «Offerte del momento»…"
+    folder: content/vetrine
+    create: true
+    slug: "{{title}}"
+    summary: "{{title}} {{titolo_oro}}"
+    thumbnail: prodotti.*.foto
+    reorder: true
+    field_groups:
+      - name: prodotti
+        label: "Prodotti"
+        fields:
+          - { name: title, label: "Titolo della vetrina", widget: string, hint: "Es. «Guess»" }
+          - { name: titolo_oro, label: "Seconda parte del titolo, in oro", widget: string, required: false, hint: "Es. «in negozio»" }
+          - name: prodotti
+            label: "Prodotti"
+            label_singular: "prodotto"
+            widget: list
+            collapsed: true
+            add_to_top: true
+            thumbnail: foto
+            summary: "{{fields.marca}} · {{fields.nome}}"
+            fields:
+              - { name: foto, label: "Foto o locandina", widget: image, choose_url: false, media_folder: "/images/caricate", public_folder: "/images/caricate", hint: "Anche direttamente dal telefono: il sito la riduce da solo." }
+              - { name: marca, label: "Marca", widget: string }
+              - { name: nome, label: "Che cos'è", widget: string, hint: "Es. «Piumino nero con cappuccio»" }
+              - { name: taglia, label: "Taglia o età", widget: string, required: false, hint: "Es. «12 anni». La parola «Taglia» si aggiunge da sola." }
+              - { include: prezzi }
+              - { name: al, label: "Mostra fino al", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false, hint: "Facoltativo: dopo questo giorno il prodotto sparisce da solo." }
+              - name: varianti
+                label: "Più modelli nella stessa foto"
+                label_singular: "modello"
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.nome}}"
+                hint: "Solo se nella stessa foto ci sono articoli con prezzi diversi: qui i prezzi sostituiscono quelli sopra."
+                fields:
+                  - { name: nome, label: "Modello", widget: string }
+                  - { name: prezzo, label: "Prezzo di vendita (€)", widget: number, value_type: float, min: 0, step: -1 }
+                  - { name: prezzo_prima, label: "Prezzo prima dello sconto (€)", widget: number, value_type: float, min: 0, step: -1, required: false }
+              - { name: foto_descrizione, label: "Che cosa si vede nella foto", widget: string, required: false, hint: "Facoltativo: se manca si usano marca e nome. Se cambi il prezzo, controlla che non sia scritto anche qui." }
+              - name: taglio
+                label: "Parte della foto da mostrare nella scheda"
+                widget: select
+                required: false
+                options:
+                  - { label: "Centro", value: centro }
+                  - { label: "Alto", value: alto }
+                  - { label: "Basso", value: basso }
+      - name: testi
+        label: "Testi e durata"
+        fields:
+          - { name: etichetta, label: "Scritta piccola sopra il titolo", widget: string, required: false, hint: "Es. «Appena arrivati»" }
+          - { name: testo, label: "Testo sotto il titolo", widget: text, required: false }
+          - { name: nota, label: "Nota in fondo, in piccolo", widget: text, required: false }
+          - { name: messaggio_whatsapp, label: "Messaggio già pronto per WhatsApp", widget: text, required: false, hint: "Facoltativo: se manca si scrive da solo col titolo della vetrina." }
+          - name: sfondo
+            label: "Sfondo"
+            widget: select
+            default: chiaro
+            options:
+              - { label: "Chiaro", value: chiaro }
+              - { label: "Marmo", value: marmo }
+          - { name: nascosta, label: "Nascondi dal sito", widget: boolean, required: false, hint: "La vetrina resta qui e puoi riaccenderla quando vuoi." }
+          - { include: periodo }
+
+  # --------------------------------------------------------------- NOTIZIE
+  - name: notizie
+    label: "Notizie"
+    label_singular: "Notizia"
+    icon: campaign
+    description: "Nuovi arrivi, eventi, comunicazioni. Nella home si vedono le 6 più recenti."
+    folder: content/notizie
+    create: true
+    slug: "{{title}}"
+    summary: "{{title}}"
+    thumbnail: foto
+    sortable_fields: { fields: [data, title], default: { field: data, direction: descending } }
+    fields:
+      - { name: title, label: "Titolo", widget: string }
+      - { name: data, label: "Data", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, default: "{{now}}", hint: "Le notizie sono in ordine di data, la più recente per prima." }
+      - { name: etichetta, label: "Scritta al posto della data", widget: string, required: false, hint: "Es. «Nuovi arrivi». Se manca si legge la data." }
+      - { name: foto, label: "Foto", widget: image, required: false, choose_url: false, media_folder: "/images/caricate", public_folder: "/images/caricate" }
+      - { name: foto_descrizione, label: "Che cosa si vede nella foto", widget: string, required: false }
+      - { name: testo, label: "Testo", widget: markdown, modes: [rich_text, raw], buttons: [bold, italic, link], editor_components: [] }
+      - { name: collegamento, label: "Collegamento", widget: string, required: false, pattern: ["^(https?://\\S+|[a-z-]+\\.html|#[a-z-]+)$", "Incolla l'indirizzo completo, che comincia con https://"], hint: "Es. il post di Facebook o Instagram" }
+      - { name: collegamento_testo, label: "Scritta del collegamento", widget: string, required: false, hint: "Se manca: «Scopri di più»" }
+      - { include: periodo }
+
+singletons:
+  # ----------------------------------------------------------------- ORARI
+  - name: orari
+    label: "Orari"
+    icon: schedule
+    file: data/orari.yaml
+    fields:
+      - name: giorni
+        label: "Giorni di apertura"
+        widget: select
+        default: "1-6"
+        options:
+          - { label: "Lunedì – sabato", value: "1-6" }
+          - { label: "Lunedì – domenica", value: "1-7" }
+          - { label: "Lunedì – venerdì", value: "1-5" }
+          - { label: "Martedì – sabato", value: "2-6" }
+          - { label: "Martedì – domenica", value: "2-7" }
+        hint: "Gli orari si aggiornano in tutte le pagine, nelle domande frequenti e nei dati per Google (non nella scheda Google Maps, che si cambia a parte)."
+      - { name: continuato, label: "Orario continuato", widget: boolean, required: false, hint: "Se è acceso si vedono solo l'apertura del mattino e la chiusura della sera." }
+      - { name: mattina_apre, label: "Mattina, apertura", widget: string, pattern: ["^([01]?\\d|2[0-3]):[0-5]\\d$", "Scrivi l'ora così: 9:15"] }
+      - { name: mattina_chiude, label: "Mattina, chiusura", widget: string, pattern: ["^([01]?\\d|2[0-3]):[0-5]\\d$", "Scrivi l'ora così: 13:00"] }
+      - { name: pomeriggio_apre, label: "Pomeriggio, apertura", widget: string, pattern: ["^([01]?\\d|2[0-3]):[0-5]\\d$", "Scrivi l'ora così: 16:30"] }
+      - { name: pomeriggio_chiude, label: "Sera, chiusura", widget: string, pattern: ["^([01]?\\d|2[0-3]):[0-5]\\d$", "Scrivi l'ora così: 20:15"] }
+      - name: avviso
+        label: "Avviso per feste, ferie o aperture straordinarie"
+        widget: object
+        required: false
+        fields:
+          - { name: testo, label: "Avviso", widget: string, required: false, hint: "Es. «Domenica 27 dicembre siamo aperti dalle 9:30 alle 13:00»" }
+          - { name: al, label: "Mostra fino al", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false, hint: "Poi sparisce da solo." }
+
+  # ------------------------------------------------------ RIQUADRO STAGIONALE
+  - name: stagione
+    label: "Riquadro stagionale"
+    icon: celebration
+    file: data/stagione.yaml
+    fields:
+      - { name: attivo, label: "Mostra sul sito", widget: boolean, required: false, hint: "Il riquadro scuro con la foto grande: Natale, primavera, comunioni, ritorno a scuola…" }
+      - { include: periodo }
+      - { name: etichetta, label: "Scritta piccola sopra il titolo", widget: string, required: false }
+      - { name: titolo, label: "Titolo", widget: string }
+      - { name: titolo_oro, label: "Seconda parte del titolo, in oro", widget: string, required: false }
+      - { name: introduzione, label: "Introduzione", widget: text, required: false }
+      - { name: testo, label: "Testo", widget: text, required: false }
+      - { name: foto, label: "Foto (verticale)", widget: image, choose_url: false, media_folder: "/images/caricate", public_folder: "/images/caricate" }
+      - { name: foto_descrizione, label: "Che cosa si vede nella foto", widget: string, required: false }
+
+  - name: recensioni
+    label: "Recensioni"
+    icon: star
+    file: data/recensioni.yaml
+    fields:
+      - { name: aggiornate_al, label: "Numeri aggiornati al", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, hint: "Copia i numeri dalle schede Google dei due negozi: devono essere quelli veri." }
+      - name: racalmuto
+        label: "Racalmuto"
+        widget: object
+        fields:
+          - { name: voto, label: "Voto su Google", widget: number, value_type: float, step: -1, pattern: ["^([1-4]([.,]\\d)?|5([.,]0)?)$", "Un voto da 1 a 5, es. 4,9"] }
+          - { name: numero, label: "Numero di recensioni", widget: number, value_type: int, min: 1 }
+          - { name: con_testo, label: "Quante con un commento scritto", widget: number, value_type: int, min: 0, required: false }
+      - name: grotte
+        label: "Grotte"
+        widget: object
+        fields:
+          - { name: voto, label: "Voto su Google", widget: number, value_type: float, step: -1, pattern: ["^([1-4]([.,]\\d)?|5([.,]0)?)$", "Un voto da 1 a 5, es. 4,9"] }
+          - { name: numero, label: "Numero di recensioni", widget: number, value_type: int, min: 1 }
+          - { name: con_testo, label: "Quante con un commento scritto", widget: number, value_type: int, min: 0, required: false }
+      - name: recensioni
+        label: "Recensioni mostrate"
+        label_singular: "recensione"
+        widget: list
+        collapsed: true
+        add_to_top: true
+        summary: "{{fields.nome}} · {{fields.testo}}"
+        hint: "Solo recensioni vere, copiate da Google parola per parola."
+        fields:
+          - { name: nome, label: "Nome", widget: string, hint: "Nome e iniziale del cognome, es. «Rita S.»" }
+          - { name: negozio, label: "Negozio", widget: select, options: ["Racalmuto", "Grotte"] }
+          - { name: data, label: "Data", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, hint: "Sul sito si vedono solo mese e anno." }
+          - { name: stelle, label: "Stelle", widget: number, value_type: int, min: 1, max: 5, default: 5 }
+          - { name: testo, label: "Testo", widget: text }
+
+  - name: domande
+    label: "Domande frequenti"
+    icon: help
+    file: data/domande.yaml
+    fields:
+      - name: domande
+        label: "Domande"
+        label_singular: "domanda"
+        widget: list
+        collapsed: true
+        summary: "{{fields.domanda}}"
+        hint: "Le domande su dove siamo, orari e recensioni si scrivono da sole e non sono in questo elenco."
+        fields:
+          - { name: domanda, label: "Domanda", widget: string }
+          - { name: risposta, label: "Risposta", widget: markdown, modes: [rich_text, raw], buttons: [bold, italic, link], editor_components: [] }
+
+  - name: marchi
+    label: "Marchi"
+    icon: loyalty
+    file: data/marchi.yaml
+    fields:
+      - { name: marchi, label: "Marchi che scorrono nella home", label_singular: "marchio", widget: list, field: { name: marca, label: "Marchio", widget: string } }
+
+  - name: home
+    label: "Testi e foto della home"
+    icon: home
+    file: data/home.yaml
+    fields:
+      - name: apertura
+        label: "Apertura"
+        widget: object
+        fields:
+          - { name: etichetta, label: "Scritta piccola sopra il titolo", widget: string }
+          - { name: testo, label: "Testo", widget: text }
+          - { name: foto, label: "Foto della vetrina (verticale)", widget: image, choose_url: false, media_folder: "/images/caricate", public_folder: "/images/caricate" }
+          - { name: foto_descrizione, label: "Che cosa si vede nella foto", widget: string }
+          - { name: didascalia, label: "Didascalia", widget: string, required: false }
+      - name: chi_siamo
+        label: "Il negozio"
+        widget: object
+        fields:
+          - { name: titolo, label: "Titolo", widget: string }
+          - { name: titolo_oro, label: "Seconda parte del titolo, in oro", widget: string, required: false }
+          - { name: nome, label: "Nome", widget: string }
+          - { name: testo, label: "Testo", widget: markdown, modes: [rich_text, raw], buttons: [bold, italic, link], editor_components: [] }
+          - { name: foto, label: "Foto", widget: image, choose_url: false, media_folder: "/images/caricate", public_folder: "/images/caricate" }
+          - { name: foto_descrizione, label: "Che cosa si vede nella foto", widget: string }
+          - { name: didascalia, label: "Didascalia", widget: string }
+      - name: collezioni
+        label: "Per ogni età"
+        widget: object
+        fields:
+          - { name: introduzione, label: "Introduzione", widget: text }
+          - name: riquadri
+            label: "Riquadri"
+            label_singular: "riquadro"
+            widget: list
+            allow_add: false
+            allow_remove: false
+            collapsed: true
+            thumbnail: foto
+            summary: "{{fields.titolo}}"
+            fields:
+              - { name: titolo, label: "Titolo", widget: string }
+              - { name: eta, label: "Età", widget: string }
+              - { name: testo, label: "Testo", widget: string }
+              - { name: foto, label: "Foto (verticale)", widget: image, choose_url: false, media_folder: "/images/caricate", public_folder: "/images/caricate" }
+              - { name: foto_descrizione, label: "Che cosa si vede nella foto", widget: string, required: false }

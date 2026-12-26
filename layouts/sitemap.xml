@@ -1,0 +1,24 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+{{- $U := site.BaseURL }}{{ $foto := slice }}{{ $casa := hugo.Data.home }}
+{{- with partialCached "promo.html" . }}{{ $foto = $foto | append .Params.locandina }}{{ end }}
+{{- range partialCached "vetrine.html" . }}{{ range .prodotti }}{{ $foto = $foto | append .foto }}{{ end }}{{ end }}
+{{- $foto = $foto | append $casa.apertura.foto $casa.chi_siamo.foto }}
+  <url>
+    <loc>{{ $U }}</loc>
+    <lastmod>{{ site.Lastmod.Format "2006-01-02" }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    {{- range $foto | uniq }}
+    <image:image><image:loc>{{ $U }}{{ (partial "foto.html" (dict "f" . "chi" "sitemap")).jpg }}</image:loc></image:image>
+    {{- end }}
+    <image:image><image:loc>{{ $U }}images/og-grandi-firme-di-fuca.jpg</image:loc></image:image>
+  </url>
+{{- range slice (slice "gift-card" "monthly" "0.8") (slice "fidelity" "monthly" "0.7") (slice "privacy-policy" "yearly" "0.3") (slice "cookie-policy" "yearly" "0.3") (slice "terms-of-service" "yearly" "0.3") }}
+  <url>
+    <loc>{{ $U }}{{ index . 0 }}.html</loc>
+    <changefreq>{{ index . 1 }}</changefreq>
+    <priority>{{ index . 2 }}</priority>
+  </url>
+{{- end }}
+</urlset>

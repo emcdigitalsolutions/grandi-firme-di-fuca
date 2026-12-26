@@ -1,0 +1,29 @@
+{{- $p := .promo.Params -}}{{- $f := partial "foto.html" (dict "f" $p.locandina "chi" .promo.Title) -}}
+{{- $nome := printf "%s %s" .promo.Title ($p.titolo_oro | default "") | strings.TrimSpace -}}{{- $alt := $p.locandina_descrizione | default (printf "Locandina: %s" $nome) }}
+    {{ $fino := partial "giorno.html" $p.al }}<section class="bf on-dark" id="promozione" aria-labelledby="bf-title"{{ with $fino }} data-fino="{{ . }}"{{ end }}>
+        <span id="saldi-natale"></span><span id="black-friday"></span>
+        <div class="container bf-grid">
+            <div class="bf-visual">
+                <button class="bf-media" type="button" data-lb="promo" data-full="{{ $f.piena }}" data-w="{{ $f.w }}" data-h="{{ $f.h }}" data-alt="{{ $alt }}" data-title="{{ $nome }}" data-caption="{{ $p.etichetta }}" aria-label="Ingrandisci la locandina: {{ $nome }}">
+                    {{ partial "immagine.html" (dict "f" $f "alt" $alt "sizes" "(min-width: 900px) 480px, 92vw" "subito" true "prima" true) }}
+                </button>
+            </div>
+            <div class="bf-copy">
+                {{ with $p.etichetta }}<p class="eyebrow">{{ . }}</p>{{ end }}
+                <h2 id="bf-title" class="display">{{ .promo.Title }}{{ with $p.titolo_oro }} <em>{{ . }}</em>{{ end }}</h2>
+                {{- with $p.sconti }}
+                <ul class="bf-list">
+                    {{- range . }}
+                    <li><b>{{ .valore }}{{ with .ulteriore }} <i>+ {{ . }}</i>{{ end }}</b><span>{{ .testo }}</span></li>
+                    {{- end }}
+                </ul>
+                {{- end }}
+                {{ with $p.testo }}<p class="lead">{{ . | $.page.RenderString }}</p>{{ end }}
+                <div class="bf-ctas">
+                    <a href="#negozi" class="btn btn-gold">Trova il negozio {{ partial "ico.html" "arrow-right" }}</a>
+                    <a href="gift-card.html" class="btn btn-ghost">{{ partial "ico.html" "gift" }} Regala una gift card</a>
+                </div>
+                {{ with $p.nota }}<p class="bf-note">{{ . }}</p>{{ end }}
+            </div>
+        </div>
+    </section>

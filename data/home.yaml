@@ -1,0 +1,42 @@
+apertura:
+  etichetta: Outlet firmato · 0–16 anni
+  testo: Abbigliamento, scarpe e accessori dei marchi più amati per neonati, bambini e ragazzi, scelti uno a uno e proposti a prezzi outlet. Ti aspettiamo a Grotte e a Racalmuto.
+  foto: /images/vetrina/vetrina-frontale-1220.webp
+  foto_descrizione: "La vetrina di Grandi Firme di Fucà di sera: manichini di bambini e ragazzi con piumino arancione, maglioni color cammello e giacca grigia, foglie d’autunno e i nomi delle grandi firme sul vetro"
+  didascalia: La nostra vetrina
+chi_siamo:
+  titolo: Grandi firme,
+  titolo_oro: vicino a casa
+  nome: Maria Rita Fucà
+  testo: |-
+    Un’esperienza pluriennale nel mondo dell’abbigliamento per bambini e ragazzi, e una passione che si rinnova ogni giorno. Da anni **Maria Rita Fucà** seleziona i migliori marchi italiani e internazionali per offrire ai più piccoli e ai ragazzi capi firmati a **prezzi outlet**.
+
+    **Grandi Firme di Fucà** nasce per rendere accessibile l’abbigliamento di qualità per la fascia 0–16 anni: ogni capo è scelto con attenzione per stile, comfort e qualità, perché anche i più giovani meritano il meglio.
+
+    Con **due negozi**, a Grotte e a Racalmuto, in provincia di Agrigento, siamo un punto di riferimento per le famiglie che cercano la moda firmata senza rinunciare alla convenienza.
+  foto: /images/vetrina/vetrina-ingresso-1500.webp
+  foto_descrizione: "Ingresso del negozio Grandi Firme di Fucà di sera: la vetrina con i manichini e, oltre la porta a vetri, l’interno in marmo con scaffali dorati pieni di capi per bambini"
+  didascalia: "Marmo, luci calde e scaffali dorati: un negozio pensato per scegliere con calma."
+collezioni:
+  introduzione: "Dal primo completino alla tuta per i ragazzi: capi per tutti i giorni, per lo sport e per le cerimonie, con le scarpe e gli accessori giusti."
+  riquadri:
+    - titolo: Neonati
+      eta: "0 – 24 mesi"
+      testo: Completini, abitini e cerimonia
+      foto: /images/negozio/liu-jo-pagliaccetto-rosa-neonata-828.webp
+      foto_descrizione: Pagliaccetto rosa Liu Jo per neonata, 6 mesi
+    - titolo: Bambina e ragazza
+      eta: "2 – 16 anni"
+      testo: Felpe, abiti, borse e accessori
+      foto: /images/negozio/pinko-up-felpa-avorio-bambina-960.webp
+      foto_descrizione: Felpa avorio Pinko Up con logo nero per bambina
+    - titolo: Bambino e ragazzo
+      eta: "2 – 16 anni"
+      testo: Piumini, giacche e tute
+      foto: /images/negozio/blauer-piumini-collo-pelliccia-960.webp
+      foto_descrizione: Piumini Blauer blu e bianchi con collo in pelliccia appesi in negozio
+    - titolo: Scarpe e accessori
+      eta: Per tutti
+      testo: Borse, zuccotti, sneakers
+      foto: /images/negozio/michael-kors-borsa-rosa-cipria-960.webp
+      foto_descrizione: Borsa a tracolla Michael Kors rosa cipria trapuntata con logo dorato

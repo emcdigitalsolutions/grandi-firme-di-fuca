@@ -1,0 +1,2 @@
+{{- /* La promozione in corso: se ce n'è più di una vale quella iniziata per ultima */ -}}
+{{- $o := false }}{{ range sort (where site.RegularPages "Section" "promozioni") "Params.dal" }}{{ if partial "attivo.html" .Params }}{{ $o = . }}{{ end }}{{ end }}{{ return $o -}}

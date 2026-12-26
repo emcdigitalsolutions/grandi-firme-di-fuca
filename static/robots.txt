@@ -2,7 +2,7 @@
 
 User-agent: *
 Allow: /
-Disallow: /admin.html
+Disallow: /admin/
 Disallow: /changelog.html
 
 # Motori di ricerca e assistenti: consentiti (stesse esclusioni)
@@ -26,7 +26,7 @@ User-agent: DuckAssistBot
 User-agent: MistralAI-User
 User-agent: CCBot
 Allow: /
-Disallow: /admin.html
+Disallow: /admin/
 Disallow: /changelog.html
 
 Sitemap: https://www.grandifirmedifuca.it/sitemap.xml

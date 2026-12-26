@@ -1,0 +1,2 @@
+{{- /* {prezzo, prezzo_prima} -> "−50%" (vuoto se non c'è sconto) */ -}}
+{{- $o := "" }}{{ if and .prezzo .prezzo_prima }}{{ if gt (float .prezzo_prima) (float .prezzo) }}{{ with int (math.Round (mul 100 (sub 1 (div (float .prezzo) (float .prezzo_prima))))) }}{{ $o = printf "−%d%%" . }}{{ end }}{{ end }}{{ end }}{{ return $o -}}

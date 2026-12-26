@@ -1,0 +1,13 @@
+{{- /* Foto caricata -> {w, h, webp (srcset), jpg, jpgw, piena}. Se il file manca si usa la vetrina del negozio:
+     la pubblicazione non si ferma per una foto tolta. */ -}}
+{{- $ris := "images/vetrina/vetrina-frontale-1220.webp" -}}
+{{- $r := resources.Get (strings.TrimPrefix "/" (.f | default $ris)) -}}
+{{- if and $r (not (in (slice "jpeg" "png" "webp") $r.MediaType.SubType)) }}{{ $r = false }}{{ end -}}
+{{- if not $r }}{{ warnf "Foto mancante o non leggibile: %v (%v). Uso la vetrina" .f .chi }}{{ $r = resources.Get $ris }}{{ end -}}
+{{- $piena := $r -}}
+{{- if or (gt (math.Max $r.Width $r.Height) 1700) (ne $r.MediaType.SubType "webp") }}{{ $piena = $r.Fit "1600x1600 webp" }}{{ end -}}
+{{- $s := slice -}}
+{{- range slice 400 640 960 }}{{ if lt . $piena.Width }}{{ $s = $s | append (printf "%s %dw" (strings.TrimPrefix "/" ($r.Resize (printf "%dx webp" .)).RelPermalink) .) }}{{ end }}{{ end -}}
+{{- $s = $s | append (printf "%s %dw" (strings.TrimPrefix "/" $piena.RelPermalink) $piena.Width) -}}
+{{- $j := $r.Resize (printf "%dx jpg" (int (math.Min 960 $r.Width))) -}}
+{{- return dict "w" $piena.Width "h" $piena.Height "webp" (delimit $s ", ") "jpg" (strings.TrimPrefix "/" $j.RelPermalink) "piena" (strings.TrimPrefix "/" $piena.RelPermalink) -}}

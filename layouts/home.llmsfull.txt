@@ -1,0 +1,70 @@
+{{- $U := site.BaseURL }}{{ $o := partialCached "orari.html" . }}{{ $x := partialCached "recensioni.html" . }}{{ $r := $x.r }}{{ $promo := partialCached "promo.html" . }}{{ $vetrine := partialCached "vetrine.html" . }}{{ $pg := . -}}
+# Grandi Firme di Fucà — informazioni complete
+
+> Negozio di abbigliamento firmato per neonati, bambini e ragazzi da 0 a 16 anni, a prezzi outlet, con due punti vendita in provincia di Agrigento (Sicilia): Grotte e Racalmuto. Sito ufficiale: https://www.grandifirmedifuca.it/
+
+Ultimo aggiornamento: {{ time.Format ":date_long" site.Lastmod }}.
+
+## Chi siamo
+Grandi Firme di Fucà nasce dall’esperienza pluriennale di Maria Rita Fucà nell’abbigliamento per bambini e ragazzi. Ogni capo è scelto per stile, comfort e qualità e proposto a prezzi outlet. Vestiamo dalla nascita ai 16 anni: completini e abiti da cerimonia per neonati, abbigliamento per bambina e ragazza, per bambino e ragazzo, scarpe e accessori (borse, zuccotti, sneakers).
+
+## Negozi, orari e contatti
+- Grotte (AG): Viale della Vittoria, 90 – 92020 Grotte – tel. +39 0922 197 8101 – recensioni Google: https://g.page/r/CdK1C84GfRxuECE/review
+- Racalmuto (AG): Via Garibaldi, 166 – 92020 Racalmuto – tel. +39 0922 197 8077 – recensioni Google: https://g.page/r/Ce0NU5m52bxEECE/review
+- Orari di entrambi i negozi: {{ lower $o.giorni }} {{ delimit $o.larghe " e " }}{{ with $o.avviso }}. {{ .testo }}{{ end }}
+- WhatsApp (disponibilità e taglie): +39 333 144 1730 – https://wa.me/393331441730
+- Email: info@grandifirmedifuca.it
+- Facebook: https://www.facebook.com/grandi.firme.di.fuca.0.16/
+- Instagram: https://www.instagram.com/grandifirmedifuca/
+
+## Recensioni dei clienti
+Le recensioni dei clienti sono pubblicate su Google (valutazioni aggiornate al {{ $x.al }}):
+- Negozio di Racalmuto: {{ $x.voto.racalmuto }} su 5 con {{ $r.racalmuto.numero }} recensioni – https://maps.google.com/?cid=4953073081365237229
+- Negozio di Grotte (aperto da poco): {{ $x.voto.grotte }} su 5 – https://maps.google.com/?cid=7934354111700121042
+Cosa dicono i clienti (testi originali da Google):
+{{- range $r.recensioni }}
+- «{{ .testo }}» – {{ .nome }}, {{ .negozio }}{{ end }}
+In sintesi: i clienti apprezzano soprattutto la cortesia e la disponibilità del personale, l’assortimento di grandi marche e il rapporto qualità-prezzo.
+
+## Marchi
+{{ delimit hugo.Data.marchi.marchi ", " }}.
+L’assortimento cambia con le stagioni: per un capo specifico conviene chiedere la disponibilità.
+
+{{- with $promo }}
+## {{ .Title }} {{ .Params.titolo_oro }}
+{{ .Params.etichetta }}. {{ range $i, $s := .Params.sconti }}{{ if $i }}; {{ end }}{{ .valore }}{{ with .ulteriore }} + {{ . }}{{ end }} {{ .testo }}{{ end }}.
+{{ .Params.testo | $pg.RenderString | plainify | htmlUnescape }}
+{{ .Params.nota }}
+{{ end }}
+{{- range $vetrine }}
+## {{ .titolo }} {{ .p.titolo_oro }}
+{{ .p.testo | $pg.RenderString | plainify | htmlUnescape }}
+{{- with .p.nota }}
+{{ . }}{{ end }}
+{{- range .prodotti }}{{ $p := . }}
+{{- range .varianti | default (slice .) }}
+- {{ $p.marca }} – {{ $p.nome }}{{ if $p.varianti }} ({{ .nome }}){{ end }}{{ with $p.taglia }}, taglia {{ . }}{{ end }}{{ if .prezzo }}: {{ partial "euro.html" .prezzo }}{{ $sc := partial "sconto.html" . }}{{ if $sc }} invece di {{ partial "euro.html" .prezzo_prima }} ({{ $sc }}){{ end }}{{ else }}: disponibile, chiedere la taglia{{ end }}
+{{- end }}{{ end }}
+{{ end }}
+{{- with partialCached "notizie.html" . }}
+## Notizie dal negozio
+{{- range . }}
+- {{ .Title }}: {{ .Params.testo | $pg.RenderString | plainify | htmlUnescape }}
+{{- end }}
+{{ end }}
+## Gift card
+Buono regalo digitale acquistabile su https://www.grandifirmedifuca.it/gift-card.html: importo da 10 a 500 €, dedica facoltativa, pagamento con carta tramite Stripe, invio del buono in PDF all’email del destinatario. Valido 12 mesi dall’acquisto in entrambi i negozi. L’eventuale costo di emissione è indicato a parte nel riepilogo prima del pagamento.
+
+## Carta fedeltà
+Registrazione gratuita su https://www.grandifirmedifuca.it/fidelity.html: si riceve una tessera digitale con codice QR da mostrare in cassa. A ogni acquisto nei negozi si accumulano punti; raggiunta la soglia si riceve un buono da spendere in negozio. Il saldo punti è consultabile in ogni momento dalla pagina della tessera.
+
+## Domande frequenti
+{{- range partialCached "faq.html" . }}
+### {{ .domanda }}
+{{ .risposta | $pg.RenderString | plainify | htmlUnescape }}
+{{ end }}
+## Dati societari
+FORTUNA S.R.L., titolare dell’insegna «Grandi Firme di Fucà» – P.IVA e codice fiscale 03111700849 – sede legale C.da Calminello snc, 92020 Racalmuto (AG).
+
+## Parole chiave
+abbigliamento bambini Grotte, abbigliamento bambini Racalmuto, outlet abbigliamento firmato Agrigento, abbigliamento 0-16 anni Sicilia, abbigliamento neonato firmato, Trussardi junior, Liu Jo bambina, Refrigue bambino, EA7 bambino, gift card negozio abbigliamento bambini.

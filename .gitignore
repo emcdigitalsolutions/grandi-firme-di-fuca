@@ -5,3 +5,12 @@ node_modules/
 .env
 data/users.json
 data/sync_config.json
+
+# Hugo
+public/
+resources/
+.hugo_build.lock
+
+# Codici e chiavi di accesso: mai nel repository (è pubblico)
+sicurezza/
+*recovery-codes*

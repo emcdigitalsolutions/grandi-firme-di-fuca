@@ -1,0 +1,4 @@
+{{- /* Vero se oggi (ora italiana) cade fra «dal» e «al», estremi compresi */ -}}
+{{- $oggi := (time.In "Europe/Rome" now).Format "2006-01-02" -}}
+{{- $dal := partial "giorno.html" .dal -}}{{- $al := partial "giorno.html" .al -}}
+{{- return and (or (not $dal) (le $dal $oggi)) (or (not $al) (ge $al $oggi)) (not .nascosta) -}}

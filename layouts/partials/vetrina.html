@@ -1,0 +1,28 @@
+{{- $p := .v.p -}}{{- $n := len .v.prodotti -}}{{- $tre := le $n 3 -}}{{- $g := .v.id -}}{{- $nome := printf "%s %s" .v.titolo ($p.titolo_oro | default "") | strings.TrimSpace }}
+    {{ $fino := partial "giorno.html" $p.al }}<section class="section vetrina{{ if eq $p.sfondo "marmo" }} marble{{ end }}" id="{{ $g }}" aria-labelledby="{{ $g }}-title"{{ with $fino }} data-fino="{{ . }}"{{ end }}>
+        <div class="container">
+            <div class="carousel{{ if $tre }} carousel-3{{ end }}" data-carousel>
+                <div class="offers-top">
+                    <div class="section-head reveal">
+                        {{ with $p.etichetta }}<p class="eyebrow">{{ . }}</p>{{ end }}
+                        <h2 id="{{ $g }}-title" class="display">{{ .v.titolo }}{{ with $p.titolo_oro }} <em>{{ . }}</em>{{ end }}</h2>
+                        {{ with $p.testo }}<p class="lead">{{ . | $.page.RenderString }}</p>{{ end }}
+                    </div>
+                    <div class="car-controls">
+                        <button class="car-btn" type="button" data-car-prev aria-label="Foto precedente">{{ partial "ico.html" "chev-left" }}</button>
+                        <span class="car-count" data-car-count aria-live="polite">1 / {{ $n }}</span>
+                        <button class="car-btn" type="button" data-car-next aria-label="Foto successiva">{{ partial "ico.html" "chev-right" }}</button>
+                    </div>
+                </div>
+                <div class="car-track" tabindex="0" role="region" aria-roledescription="carosello" aria-label="{{ $nome }}: usa le frecce per scorrere">
+                {{- range $i, $x := .v.prodotti }}{{ partial "prodotto.html" (dict "p" $x "i" (add $i 1) "n" $n "gruppo" $g "tre" $tre) }}{{ end }}
+                </div>
+                <div class="car-progress" aria-hidden="true"><span data-car-progress></span></div>
+            </div>
+            {{ with $p.nota }}<p class="offers-note">{{ . }}</p>{{ end }}
+            <div class="offers-cta">
+                <a class="btn btn-wa" {{ printf "href=\"https://wa.me/393331441730?%s\"" (querify "text" ($p.messaggio_whatsapp | default (printf "Ciao! Ho visto «%s» sul sito e vorrei sapere se c'è la mia taglia." $nome)) | replaceRE `\+` "%20") | safeHTMLAttr }} target="_blank" rel="noopener">{{ partial "ico.html" "whatsapp" }} Chiedi una taglia su WhatsApp</a>
+                <a class="btn btn-ghost" href="#negozi">Vieni in negozio</a>
+            </div>
+        </div>
+    </section>

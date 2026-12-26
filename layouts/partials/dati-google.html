@@ -1,0 +1,43 @@
+{{- /* Dati strutturati: sito, azienda con le offerte in corso, due negozi, domande frequenti */ -}}
+{{- $U := site.BaseURL -}}{{- $org := dict "@id" (printf "%s#organizzazione" $U) -}}{{- $pg := .page -}}
+{{- $offerte := slice -}}
+{{- range partialCached "vetrine.html" . -}}{{- range .prodotti -}}
+  {{- $p := . -}}{{- $voci := slice }}{{ if .varianti }}{{ range .varianti }}{{ $voci = $voci | append (merge . (dict "nome" (printf "%s – %s" $p.nome (printf "%s%s" (lower (substr .nome 0 1)) (substr .nome 1))))) }}{{ end }}{{ else if .prezzo }}{{ $voci = slice . }}{{ end -}}
+  {{- range $voci -}}
+    {{- $spec := slice (dict "@type" "UnitPriceSpecification" "price" (printf "%.2f" (float .prezzo)) "priceCurrency" "EUR") -}}
+    {{- if partial "sconto.html" . }}{{ $spec = $spec | append (dict "@type" "UnitPriceSpecification" "priceType" "https://schema.org/StrikethroughPrice" "price" (printf "%.2f" (float .prezzo_prima)) "priceCurrency" "EUR") }}{{ end -}}
+    {{- $x := dict "@type" "Product" "name" (printf "%s %s" $p.marca .nome) "brand" (dict "@type" "Brand" "name" $p.marca)
+      "image" (printf "%s%s" $U (partial "foto.html" (dict "f" $p.foto "chi" .nome)).jpg) "description" ($p.foto_descrizione | default (printf "%s %s" $p.marca .nome))
+      "offers" (dict "@type" "Offer" "price" (printf "%.2f" (float .prezzo)) "priceCurrency" "EUR" "availability" "https://schema.org/InStoreOnly" "seller" $org "priceSpecification" $spec) -}}
+    {{- with $p.taglia }}{{ $x = merge $x (dict "size" .) }}{{ end }}{{ $offerte = $offerte | append $x -}}
+  {{- end -}}
+{{- end -}}{{- end -}}
+{{- $social := slice "https://www.facebook.com/grandi.firme.di.fuca.0.16/" "https://www.instagram.com/grandifirmedifuca/" -}}
+{{- $logo := printf "%simages/473363115_122109297818690618_4465295935468427392_n.jpg" $U -}}
+{{- $azienda := dict "@type" "Organization" "@id" (printf "%s#organizzazione" $U) "name" "Grandi Firme di Fucà" "alternateName" "Grandi Firme di Fucà 0-16" "url" $U "logo" $logo "image" (printf "%simages/og-grandi-firme-di-fuca.jpg" $U)
+  "description" "Abbigliamento firmato per bambini e ragazzi da 0 a 16 anni a prezzi outlet, con negozi a Grotte e Racalmuto (AG)." "email" "info@grandifirmedifuca.it" "telephone" "+393331441730" "founder" (dict "@type" "Person" "name" "Maria Rita Fucà") "sameAs" $social
+  "parentOrganization" (dict "@type" "Organization" "@id" (printf "%s#fortuna-srl" $U) "name" "FORTUNA S.R.L." "legalName" "FORTUNA S.R.L." "vatID" "IT03111700849" "taxID" "03111700849" "address" (dict "@type" "PostalAddress" "streetAddress" "Contrada Calminello snc" "addressLocality" "Racalmuto" "addressRegion" "AG" "postalCode" "92020" "addressCountry" "IT"))
+  "subOrganization" (slice (dict "@id" (printf "%s#negozio-grotte" $U)) (dict "@id" (printf "%s#negozio-racalmuto" $U)))
+  "contactPoint" (slice (dict "@type" "ContactPoint" "contactType" "customer service" "telephone" "+393331441730" "areaServed" "IT" "availableLanguage" "Italian")) -}}
+{{- if $offerte }}{{ $azienda = merge $azienda (dict "hasOfferCatalog" (dict "@type" "OfferCatalog" "name" "Offerte del momento in negozio" "itemListElement" $offerte)) }}{{ end -}}
+{{- $grafo := slice (dict "@type" "WebSite" "@id" (printf "%s#sito" $U) "url" $U "name" "Grandi Firme di Fucà" "inLanguage" "it-IT" "publisher" $org) $azienda -}}
+{{- $marchi := slice }}{{ range hugo.Data.marchi.marchi }}{{ $marchi = $marchi | append (dict "@type" "Brand" "name" .) }}{{ end -}}
+{{- $foto := slice }}{{ range slice hugo.Data.home.apertura.foto hugo.Data.home.chi_siamo.foto }}{{ $foto = $foto | append (printf "%s%s" $U (partial "foto.html" (dict "f" . "chi" "home")).jpg) }}{{ end -}}
+{{- $R := hugo.Data.recensioni -}}{{- $o := partialCached "orari.html" . -}}
+{{- range slice
+  (dict "k" "grotte" "n" "Grotte" "tel" "+3909221978101" "via" "Viale della Vittoria, 90" "lat" 37.4017 "lon" 13.6965 "map" "https://maps.google.com/?cid=7934354111700121042")
+  (dict "k" "racalmuto" "n" "Racalmuto" "tel" "+3909221978077" "via" "Via Garibaldi, 166" "lat" 37.4058 "lon" 13.7265 "map" "https://maps.google.com/?cid=4953073081365237229") -}}
+  {{- $v := index $R .k -}}
+  {{- $voto := dict "@type" "AggregateRating" "ratingValue" (string $v.voto) "bestRating" "5" "worstRating" "1" "ratingCount" (string $v.numero) }}{{ with $v.con_testo }}{{ $voto = merge $voto (dict "reviewCount" (string .)) }}{{ end -}}
+  {{- $n := dict "@type" "ClothingStore" "@id" (printf "%s#negozio-%s" $U .k) "name" (printf "Grandi Firme di Fucà – %s" .n) "description" (printf "Negozio di abbigliamento firmato per bambini e ragazzi da 0 a 16 anni a prezzi outlet a %s (AG)." .n) "url" (printf "%s#negozi" $U) "telephone" .tel "image" $foto "logo" $logo
+    "address" (dict "@type" "PostalAddress" "streetAddress" .via "addressLocality" .n "addressRegion" "AG" "postalCode" "92020" "addressCountry" "IT") "geo" (dict "@type" "GeoCoordinates" "latitude" .lat "longitude" .lon) "hasMap" .map "openingHoursSpecification" $o.ld
+    "priceRange" "€€" "currenciesAccepted" "EUR" "areaServed" (slice (dict "@type" "City" "name" "Grotte") (dict "@type" "City" "name" "Racalmuto") (dict "@type" "AdministrativeArea" "name" "Provincia di Agrigento")) "brand" $marchi "parentOrganization" $org "aggregateRating" $voto "sameAs" (slice .map | append $social) -}}
+  {{- $rec := slice }}{{ range where $R.recensioni "negozio" .n }}{{ $rec = $rec | append (dict "@type" "Review" "author" (dict "@type" "Person" "name" .nome) "datePublished" (substr (partial "giorno.html" .data) 0 7) "reviewBody" .testo "publisher" (dict "@type" "Organization" "name" "Google") "reviewRating" (dict "@type" "Rating" "ratingValue" (string .stelle) "bestRating" "5" "worstRating" "1")) }}{{ end -}}
+  {{- if $rec }}{{ $n = merge $n (dict "review" $rec) }}{{ end -}}
+  {{- $grafo = $grafo | append $n -}}
+{{- end -}}
+{{- $faq := slice }}{{ range partialCached "faq.html" . }}{{ $faq = $faq | append (dict "@type" "Question" "name" .domanda "acceptedAnswer" (dict "@type" "Answer" "text" (.risposta | $pg.RenderString | plainify | htmlUnescape | strings.TrimSpace))) }}{{ end -}}
+{{- $grafo = $grafo | append (dict "@type" "FAQPage" "@id" (printf "%s#faq" $U) "mainEntity" $faq) -}}
+<script type="application/ld+json">
+{{ jsonify (dict "indent" " ") (dict "@context" "https://schema.org" "@graph" $grafo) | safeJS }}
+</script>

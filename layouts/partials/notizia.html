@@ -1,0 +1,13 @@
+{{- $p := .Params }}
+                {{ $fino := partial "giorno.html" $p.al }}<article class="news-card" id="notizia-{{ .File.ContentBaseName }}"{{ with $fino }} data-fino="{{ . }}"{{ end }}>
+                    {{- with $p.foto }}{{ $f := partial "foto.html" (dict "f" . "chi" $.Title) }}{{ $alt := $p.foto_descrizione | default $.Title }}
+                    <button class="news-foto" type="button" data-lb="notizie" data-full="{{ $f.piena }}" data-w="{{ $f.w }}" data-h="{{ $f.h }}" data-alt="{{ $alt }}" data-title="{{ $.Title }}" aria-label="Ingrandisci: {{ $.Title }}">{{ partial "immagine.html" (dict "f" $f "alt" $alt "sizes" "(min-width: 800px) 380px, 92vw") }}</button>
+                    {{- end }}
+                    <span class="news-date">{{ $p.etichetta | default (time.Format ":date_long" (time.AsTime $p.data)) }}</span>
+                    <h3>{{ .Title }}</h3>
+                    <div class="news-testo">{{ $p.testo | .RenderString (dict "display" "block") }}</div>
+                    {{- with $p.collegamento }}
+                    <a class="news-link" href="{{ . }}"{{ if hasPrefix . "http" }} target="_blank" rel="noopener"{{ end }}>{{ $p.collegamento_testo | default "Scopri di più" }} {{ partial "ico.html" "arrow-right" }}</a>
+                    {{- end }}
+                </article>
+{{- /**/ -}}

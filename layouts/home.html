@@ -1,0 +1,514 @@
+{{- $promo := partialCached "promo.html" . -}}{{- $vetrine := partialCached "vetrine.html" . -}}{{- $casa := hugo.Data.home -}}{{- $orari := partialCached "orari.html" . -}}{{- $rec := partialCached "recensioni.html" . -}}
+{{- $hero := partial "foto.html" (dict "f" $casa.apertura.foto "chi" "apertura") -}}{{- $pg := . -}}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Grandi Firme di Fucà · Abbigliamento firmato 0-16 anni a Grotte e Racalmuto</title>
+    <meta name="description" content="Outlet di abbigliamento firmato per bambini e ragazzi da 0 a 16 anni: Trussardi, Liu Jo, Pinko, Blauer, Refrigue, EA7 e altre 30 grandi firme. Offerte in negozio a Grotte e Racalmuto (AG).">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Grandi Firme di Fucà">
+    <link rel="canonical" href="https://www.grandifirmedifuca.it/">
+    <meta name="geo.region" content="IT-AG">
+    <meta name="geo.placename" content="Grotte, Racalmuto">
+    <meta name="geo.position" content="37.4017;13.6965">
+    <meta name="ICBM" content="37.4017, 13.6965">
+    <meta name="theme-color" content="#14110d">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:site_name" content="Grandi Firme di Fucà">
+    <meta property="og:title" content="Grandi Firme di Fucà · Abbigliamento firmato 0-16 anni a Grotte e Racalmuto">
+    <meta property="og:description" content="Outlet di abbigliamento firmato per bambini e ragazzi da 0 a 16 anni: Trussardi, Liu Jo, Pinko, Blauer, Refrigue, EA7 e altre 30 grandi firme. Offerte in negozio a Grotte e Racalmuto (AG).">
+    <meta property="og:url" content="https://www.grandifirmedifuca.it/">
+    <meta property="og:image" content="https://www.grandifirmedifuca.it/images/og-grandi-firme-di-fuca.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="La vetrina di Grandi Firme di Fucà con il logo dorato">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Grandi Firme di Fucà · Abbigliamento firmato 0-16 anni a Grotte e Racalmuto">
+    <meta name="twitter:description" content="Outlet di abbigliamento firmato per bambini e ragazzi da 0 a 16 anni: Trussardi, Liu Jo, Pinko, Blauer, Refrigue, EA7 e altre 30 grandi firme. Offerte in negozio a Grotte e Racalmuto (AG).">
+    <meta name="twitter:image" content="https://www.grandifirmedifuca.it/images/og-grandi-firme-di-fuca.jpg">
+    <meta name="twitter:image:alt" content="La vetrina di Grandi Firme di Fucà con il logo dorato">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preload" as="image" type="image/webp" {{ printf "imagesrcset=\"%s\"" $hero.webp | safeHTMLAttr }} imagesizes="(min-width: 900px) 470px, 88vw" fetchpriority="high">
+    <link rel="preload" href="fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css?v=3.6.0">
+    <script>document.documentElement.className += ' js';</script>
+    <meta name="keywords" content="abbigliamento bambini Grotte, abbigliamento bambini Racalmuto, outlet abbigliamento firmato Agrigento, abbigliamento 0-16 anni, Trussardi junior, Liu Jo bambina, Refrigue bambino, Grandi Firme di Fucà">
+    {{ partial "dati-google.html" (dict "page" .) }}
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-chev-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-chev-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8H8.5a2 2 0 1 1 0-4C11 4 12 8 12 8zm0 0h3.5a2 2 0 1 0 0-4C13 4 12 8 12 8z"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9.6"/></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></symbol>
+<symbol id="i-cookie" viewBox="0 0 24 24"><path d="M20.8 12.6A9 9 0 1 1 11.4 3.2a3 3 0 0 0 3.8 3.7 3 3 0 0 0 3.6 3.6 3 3 0 0 0 2 2.1z"/><path d="M8.5 9.5v.01M9 15v.01M14 14.5v.01M12 11.5v.01"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><path d="M12 2.8l9.2 9.2-9.2 9.2L2.8 12z"/><path d="M9.5 14v-2.5h5M12.5 9.5l2 2-2 2"/></symbol>
+<symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 6.6a6.5 6.5 0 1 0 0 10.8M4 10h9.5M4 14h9.5"/></symbol>
+<symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.6 20.4l1.2-4.2A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.3c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .5-.1.7l-.5.6c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.3.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.3.3.3.5v.4c0 .7-.6 1.5-1.6 1.6-.9.1-2.5-.3-4.3-1.8-1.6-1.4-2.4-2.9-2.6-3.9-.2-1 .2-2 .4-2.5z"/></symbol>
+<symbol id="i-facebook" viewBox="0 0 24 24"><path class="ic-fill" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="ic-fill" cx="17.3" cy="6.7" r="1.2"/></symbol>
+<symbol id="i-diamond" viewBox="0 0 12 12"><path class="ic-fill" d="M6 0l3 6-3 6-3-6z"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Vai al contenuto</a>
+<header>
+<nav id="navbar" aria-label="Navigazione principale">
+    <div class="nav-container">
+        <a href="#top" class="nav-logo" aria-label="Grandi Firme di Fucà, pagina iniziale">
+            <img src="images/logo-grandi-firme-di-fuca-160.webp" width="40" height="41" alt="">
+            <span class="wm"><b>Grandi Firme</b><i>di Fucà</i></span>
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="navMenu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#offerte" class="nav-link">Offerte</a></li>
+            <li><a href="#negozio" class="nav-link">Il negozio</a></li>
+            <li><a href="#collezioni" class="nav-link">Collezioni</a></li>
+            <li><a href="#negozi" class="nav-link">Negozi</a></li>
+            <li><a href="fidelity.html" class="nav-link">Carta fedeltà</a></li>
+            <li><a href="#contatti" class="nav-link">Contatti</a></li>
+            <li class="nav-cta"><a href="gift-card.html"> Gift card</a></li>
+        </ul>
+    </div>
+</nav>
+</header>
+
+<main id="main">
+{{- with $promo }}{{ partial "apertura-promo.html" (dict "promo" . "page" $pg) }}{{ end }}
+
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <p class="eyebrow light rise d1">{{ $casa.apertura.etichetta }}</p>
+                <h1 id="hero-title" class="rise d2"><span class="l1">Grandi Firme</span><span class="l2">di Fucà</span></h1>
+                <p class="lead rise d3">{{ $casa.apertura.testo | .RenderString }}</p>
+                <div class="hero-ctas rise d4">
+                    <a href="#offerte" class="btn btn-gold btn-lg">Offerte del momento <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                    <a href="#negozi" class="btn btn-ghost light btn-lg">Trova il negozio</a>
+                </div>
+                <ul class="hero-meta rise d5">
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> Grotte · Racalmuto (AG)</li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> {{ $orari.brevi }} {{ delimit $orari.strette " · " }}</li>
+                </ul>
+            </div>
+            <div class="hero-visual rise d3">
+                <div class="arch-frame">
+                    <div class="arch">
+                        {{ partial "immagine.html" (dict "f" $hero "alt" $casa.apertura.foto_descrizione "sizes" "(min-width: 900px) 470px, 88vw" "subito" true) }}
+                    </div>
+                </div>
+                {{ with $casa.apertura.didascalia }}<span class="hero-caption">{{ . }}</span>{{ end }}
+                <div class="seal" aria-hidden="true">
+                    <svg class="ring" viewBox="0 0 100 100"><defs><path id="ringPath" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#ringPath">Grandi firme · prezzi outlet · Grandi firme · prezzi outlet ·</textPath></text></svg>
+                    <span class="seal-c"><b>0–16</b><span>anni</span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="brands-band" id="marchi" aria-labelledby="marchi-title">
+        <span id="brand"></span>
+        <h2 id="marchi-title">Oltre trenta grandi firme</h2>
+        {{ $m := hugo.Data.marchi.marchi }}{{ $meta := div (len $m) 2 | int }}{{ if gt (len $m) 20 }}{{ $meta = sub $meta 1 }}{{ end }}
+        {{- range $i, $riga := slice (first $meta $m) (after $meta $m) }}
+        <div class="marquee{{ if $i }} alt{{ end }}"><ul>{{ range $riga }}<li>{{ . }}</li>{{ end }}</ul><ul aria-hidden="true">{{ range $riga }}<li>{{ . }}</li>{{ end }}</ul></div>
+        {{- end }}
+    </section>
+{{- $ids := slice }}{{ range $vetrine }}{{ $ids = $ids | append .id }}{{ end }}
+{{- if not (in $ids "offerte") }}
+    <span id="offerte"></span>
+{{- end }}
+{{- range $vetrine }}{{ partial "vetrina.html" (dict "v" . "page" $pg) }}{{ end }}
+{{- partial "stagione.html" (dict "page" .) }}
+
+    <section class="section" id="negozio" aria-labelledby="negozio-title">
+        <span id="chi-siamo"></span><span id="vetrina"></span>
+        <div class="container about-grid">
+            <div class="about-visual reveal">
+                <div class="arch-frame">
+                    <div class="arch">
+                        {{ partial "immagine.html" (dict "f" (partial "foto.html" (dict "f" $casa.chi_siamo.foto "chi" "chi siamo")) "alt" $casa.chi_siamo.foto_descrizione "sizes" "(min-width: 900px) 520px, 92vw") }}
+                    </div>
+                </div>
+                <p class="tag"><b>Entra pure</b>{{ $casa.chi_siamo.didascalia }}</p>
+            </div>
+            <div class="about-copy reveal" style="--d:.1s">
+                <p class="eyebrow">Il negozio</p>
+                <h2 id="negozio-title" class="display">{{ $casa.chi_siamo.titolo }}{{ with $casa.chi_siamo.titolo_oro }} <em>{{ . }}</em>{{ end }}</h2>
+                <h3>{{ $casa.chi_siamo.nome }}</h3>
+                {{ $casa.chi_siamo.testo | .RenderString (dict "display" "block") }}
+                <ul class="stats">
+                    <li><b>30+</b><span>Grandi firme</span></li>
+                    <li><b>2</b><span>Negozi</span></li>
+                    <li><b>0–16</b><span>Anni</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section on-dark" id="recensioni" aria-labelledby="recensioni-title">
+        <div class="container">
+            <div class="section-head center reveal">
+                <p class="eyebrow">Recensioni</p>
+                <h2 id="recensioni-title" class="display">Dicono <em>di noi</em></h2>
+                <p class="rev-score"><span class="rev-stars" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span> <b>{{ $rec.voto.racalmuto }} su 5</b> su Google · {{ $rec.r.racalmuto.numero }} recensioni a Racalmuto, {{ $rec.voto.grotte }} a Grotte</p>
+            </div>
+            <div class="rev-grid">
+                {{- range $i, $x := $rec.r.recensioni }}
+                <figure class="rev-card reveal" style="--d:{{ printf "%.2fs" (mul 0.06 (mod $i 4)) | safeCSS }}">
+                    <p class="rev-stars" role="img" aria-label="{{ .stelle }} stelle su 5">{{ range seq (int .stelle) }}{{ partial "ico.html" "star" }}{{ end }}</p>
+                    <blockquote><p>{{ .testo }}</p></blockquote>
+                    <figcaption><b>{{ .nome }}</b><span>{{ .negozio }} · {{ time.Format "January 2006" (time.AsTime .data) }} · Google</span></figcaption>
+                </figure>
+                {{- end }}
+            </div>
+            <div class="rev-cta reveal">
+                <a class="btn btn-ghost" href="https://maps.google.com/?cid=4953073081365237229" target="_blank" rel="noopener">Tutte le recensioni di Racalmuto</a>
+                <a class="btn btn-ghost" href="https://maps.google.com/?cid=7934354111700121042" target="_blank" rel="noopener">Recensioni di Grotte</a>
+                <a class="btn btn-gold" href="#negozi"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> Lascia la tua recensione</a>
+            </div>
+            <p class="rev-note">Recensioni pubblicate dai clienti su Google; valutazioni aggiornate al {{ $rec.al }}.</p>
+        </div>
+    </section>
+
+    <section class="section marble" id="collezioni" aria-labelledby="collezioni-title">
+        <div class="container">
+            <div class="section-head center reveal">
+                <p class="eyebrow">Collezioni</p>
+                <h2 id="collezioni-title" class="display">Per ogni età, <em>ogni occasione</em></h2>
+                <p class="lead" style="margin:0 auto">{{ $casa.collezioni.introduzione | .RenderString }}</p>
+            </div>
+            <div class="ages">
+                {{- range $i, $x := $casa.collezioni.riquadri }}
+                <div class="age reveal" style="--d:{{ printf "%.2fs" (mul 0.08 $i) | safeCSS }}">
+                    {{ partial "immagine.html" (dict "f" (partial "foto.html" (dict "f" .foto "chi" .titolo)) "alt" (.foto_descrizione | default .titolo) "sizes" "(min-width: 900px) 280px, 46vw") }}
+                    <p class="age-c"><small>{{ .eta }}</small><b>{{ .titolo }}</b><span>{{ .testo }}</span></p>
+                </div>
+                {{- end }}
+            </div>
+        </div>
+    </section>
+
+    <section class="section on-dark" id="gift-card" aria-labelledby="vantaggi-title">
+        <div class="container">
+            <div class="section-head center reveal">
+                <p class="eyebrow">Regali e vantaggi</p>
+                <h2 id="vantaggi-title" class="display">Un regalo <em>che fa centro</em></h2>
+            </div>
+            <div class="perks">
+                <article class="perk reveal">
+                    <div class="lux-card" aria-hidden="true">
+                        <div class="lc-top"><span class="lc-brand">Grandi Firme<i>di Fucà</i></span><span class="lc-label">Gift card</span></div>
+                        <span class="lc-amount">50,00 €</span>
+                        <div class="lc-bottom"><span>Buono regalo</span><span>Grotte · Racalmuto</span></div>
+                    </div>
+                    <div>
+                        <h3>Gift card <em>digitale</em></h3>
+                        <p>Scegli l’importo, scrivi una dedica e paga online in sicurezza: chi la riceve la trova subito nella sua email, pronta da usare in negozio.</p>
+                        <ul class="ticks">
+                            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Importi da 10 a 500 euro</li>
+                            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Consegna immediata via email</li>
+                            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Valida in entrambi i negozi per 12 mesi</li>
+                        </ul>
+                        <a href="gift-card.html" class="btn btn-gold"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> Regala una gift card</a>
+                    </div>
+                </article>
+                <article class="perk reveal" style="--d:.1s">
+                    <div class="lux-card dark" aria-hidden="true">
+                        <div class="lc-top"><span class="lc-brand">Grandi Firme<i>di Fucà</i></span><span class="lc-label">Carta fedeltà</span></div>
+                        <span class="lc-amount">1 € = 1 punto</span>
+                        <div class="lc-bottom"><span>Tessera digitale</span><span>QR</span></div>
+                    </div>
+                    <div>
+                        <h3>Carta <em>fedeltà</em></h3>
+                        <p>Registrati gratis in un minuto: ricevi la tessera digitale con codice QR sul telefono e accumuli punti a ogni acquisto nei nostri negozi.</p>
+                        <ul class="ticks">
+                            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Gratuita e sempre sul telefono</li>
+                            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Punti a ogni acquisto</li>
+                            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Raggiunta la soglia, un buono per te</li>
+                        </ul>
+                        <a href="fidelity.html" class="btn btn-ghost"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg> Attiva la carta fedeltà</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section marble" id="negozi" aria-labelledby="negozi-title">
+        <div class="container">
+            <div class="section-head center reveal">
+                <p class="eyebrow">Dove siamo</p>
+                <h2 id="negozi-title" class="display">I nostri <em>negozi</em></h2>
+                <p class="lead" style="margin:0 auto">Due indirizzi in provincia di Agrigento, stessa cura e stesse grandi firme.</p>
+            </div>
+            {{- with $orari.avviso }}
+            {{ $fino := partial "giorno.html" .al }}<p class="orari-avviso"{{ with $fino }} data-fino="{{ . }}"{{ end }}>{{ partial "ico.html" "clock" }}<span>{{ .testo }}</span></p>
+            {{- end }}
+            <div class="stores">
+                <article class="store reveal">
+                    <div class="store-head">
+                        <small>Grandi Firme di Fucà</small>
+                        <h3>Grotte</h3>
+                    </div>
+                    <ul class="store-list">
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Viale della Vittoria, 90, 92020 Grotte (AG)</span></li>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+3909221978101">+39 0922 197 8101</a></li>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>{{ $orari.giorni }}: {{ delimit $orari.larghe " · " }}</span></li>
+                    </ul>
+                    <div class="store-actions">
+                        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Viale+della+Vittoria,+90,+92020+Grotte+AG" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg> Indicazioni</a>
+                        <a class="btn btn-ghost" href="tel:+3909221978101"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Chiama</a>
+                        <a class="review-link" href="https://maps.google.com/?cid=7934354111700121042" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> {{ $rec.voto.grotte }} su Google · leggi le recensioni</a>
+                        <a class="review-link" href="https://g.page/r/CdK1C84GfRxuECE/review" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> Lascia una recensione su Google</a>
+                    </div>
+                    <div class="store-map">
+                        <div class="map-placeholder" data-src="https://www.google.com/maps?q=Viale+della+Vittoria,+90,+92020+Grotte+AG&amp;output=embed" data-title="Mappa del negozio di Grotte">
+                            <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+                            <p>La mappa di Google si attiva solo se accetti i cookie di Google Maps.</p>
+                            <button class="map-placeholder-btn" type="button">Accetta e mostra la mappa</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="store reveal">
+                    <div class="store-head">
+                        <small>Grandi Firme di Fucà</small>
+                        <h3>Racalmuto</h3>
+                    </div>
+                    <ul class="store-list">
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Via Garibaldi, 166, 92020 Racalmuto (AG)</span></li>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+3909221978077">+39 0922 197 8077</a></li>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>{{ $orari.giorni }}: {{ delimit $orari.larghe " · " }}</span></li>
+                    </ul>
+                    <div class="store-actions">
+                        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Garibaldi,+166,+92020+Racalmuto+AG" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg> Indicazioni</a>
+                        <a class="btn btn-ghost" href="tel:+3909221978077"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Chiama</a>
+                        <a class="review-link" href="https://maps.google.com/?cid=4953073081365237229" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> {{ $rec.voto.racalmuto }} su Google · {{ $rec.r.racalmuto.numero }} recensioni</a>
+                        <a class="review-link" href="https://g.page/r/Ce0NU5m52bxEECE/review" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> Lascia una recensione su Google</a>
+                    </div>
+                    <div class="store-map">
+                        <div class="map-placeholder" data-src="https://www.google.com/maps?q=Via+Garibaldi,+166,+92020+Racalmuto+AG&amp;output=embed" data-title="Mappa del negozio di Racalmuto">
+                            <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+                            <p>La mappa di Google si attiva solo se accetti i cookie di Google Maps.</p>
+                            <button class="map-placeholder-btn" type="button">Accetta e mostra la mappa</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    {{- with partialCached "notizie.html" . }}
+    <section class="section on-dark" id="news" aria-labelledby="news-title">
+        <div class="container">
+            <div class="section-head center">
+                <p class="eyebrow">Novità</p>
+                <h2 id="news-title" class="display">Notizie <em>dal negozio</em></h2>
+            </div>
+            <div class="news-grid">
+                {{- range . }}{{ partial "notizia.html" . }}{{ end }}
+            </div>
+        </div>
+    </section>
+    {{- end }}
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="container">
+            <div class="section-head center reveal">
+                <p class="eyebrow">Domande frequenti</p>
+                <h2 id="faq-title" class="display">Tutto quello <em>che ci chiedete</em></h2>
+            </div>
+            <div class="faq reveal">
+                {{- range partialCached "faq.html" . }}
+                <details><summary>{{ .domanda }}<span class="pm" aria-hidden="true"></span></summary><div class="ans">{{ .risposta | $pg.RenderString (dict "display" "block") }}</div></details>
+                {{- end }}
+            </div>
+        </div>
+    </section>
+
+    <section class="section marble" id="contatti" aria-labelledby="contatti-title">
+        <div class="container">
+            <div class="section-head reveal">
+                <p class="eyebrow">Contatti</p>
+                <h2 id="contatti-title" class="display">Parliamone, <em>anche su WhatsApp</em></h2>
+                <p class="lead">Vuoi sapere se un capo c’è nella tua taglia? Scrivici: rispondiamo appena possibile.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-cards reveal">
+                    <a class="c-card" href="https://wa.me/393331441730?text=Ciao!%20Vorrei%20informazioni%20su%20disponibilit%C3%A0%20e%20taglie." target="_blank" rel="noopener">
+                        <span class="c-ic wa"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+                        <span><h3>WhatsApp</h3><p>333 144 1730</p><p class="muted">Il modo più veloce per disponibilità e taglie</p></span>
+                    </a>
+                    <div class="c-card">
+                        <span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span>
+                        <span><h3>Telefono</h3><p>Grotte: <a href="tel:+3909221978101">+39 0922 197 8101</a></p><p>Racalmuto: <a href="tel:+3909221978077">+39 0922 197 8077</a></p></span>
+                    </div>
+                    <a class="c-card" href="mailto:info@grandifirmedifuca.it">
+                        <span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                        <span><h3>Email</h3><p>info@grandifirmedifuca.it</p></span>
+                    </a>
+                    <a class="c-card" href="https://www.facebook.com/grandi.firme.di.fuca.0.16/" target="_blank" rel="noopener">
+                        <span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-facebook"/></svg></span>
+                        <span><h3>Facebook</h3><p>Grandi Firme di Fucà 0-16</p></span>
+                    </a>
+                    <a class="c-card" href="https://www.instagram.com/grandifirmedifuca/" target="_blank" rel="noopener">
+                        <span class="c-ic"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></span>
+                        <span><h3>Instagram</h3><p>@grandifirmedifuca</p></span>
+                    </a>
+                </div>
+                <div class="form-card reveal" style="--d:.1s">
+                    <h3>Scrivici una email</h3>
+                    <p class="hint">Premendo il pulsante si apre il tuo programma di posta con il messaggio già pronto: controllalo e invialo tu. Il sito non invia né conserva i tuoi dati.</p>
+                    <form id="contactForm" class="contact-form" novalidate>
+                        <div class="field-row">
+                            <div class="field"><label for="name">Nome</label><input type="text" id="name" autocomplete="name" placeholder="Il tuo nome" required></div>
+                            <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="email" placeholder="nome@esempio.it" required></div>
+                        </div>
+                        <div class="field"><label for="phone">Telefono (facoltativo)</label><input type="tel" id="phone" inputmode="numeric" autocomplete="tel" pattern="[0-9+ ]*" maxlength="20" oninput="this.value=this.value.replace(/[^0-9+ ]/g,'')" placeholder="Il tuo numero"></div>
+                        <div class="field"><label for="message">Messaggio</label><textarea id="message" rows="4" placeholder="Che cosa cerchi? Indica capo, marca e taglia" required></textarea></div>
+                        <div class="check"><input type="checkbox" id="privacy" required><label for="privacy">Ho letto e accetto la <a href="privacy-policy.html" target="_blank">Privacy Policy</a>. Autorizzo il trattamento dei miei dati personali ai sensi del Regolamento UE 2016/679 (GDPR). *</label></div>
+                        <button type="submit" class="btn btn-gold btn-block btn-lg"><span>Scrivi con la tua email</span> <svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></button>
+                        <div class="form-note" id="formNote"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer id="footer">
+    <div class="footer-top">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <a href="#top" class="nav-logo">
+                        <img src="images/logo-grandi-firme-di-fuca-160.webp" width="40" height="41" alt="" loading="lazy">
+                        <span class="wm"><b>Grandi Firme</b><i>di Fucà</i></span>
+                    </a>
+                    <p>Abbigliamento firmato per bambini e ragazzi da 0 a 16 anni, a prezzi outlet. Due negozi in provincia di Agrigento: Grotte e Racalmuto.</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/grandi.firme.di.fuca.0.16/" target="_blank" rel="noopener" aria-label="Facebook di Grandi Firme di Fucà"><svg class="ic" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+                        <a href="https://www.instagram.com/grandifirmedifuca/" target="_blank" rel="noopener" aria-label="Instagram di Grandi Firme di Fucà"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+                        <a href="https://wa.me/393331441730" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-h">Esplora</p>
+                    <ul>
+                        <li><a href="#offerte">Offerte del momento</a></li>
+                        <li><a href="#negozio">Il negozio</a></li>
+                        <li><a href="#collezioni">Collezioni</a></li>
+                        <li><a href="gift-card.html">Gift card</a></li>
+                        <li><a href="fidelity.html">Carta fedeltà</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-h">Negozi</p>
+                    <p><a href="#negozi">Grotte</a> · Viale della Vittoria, 90<br><a href="tel:+3909221978101">+39 0922 197 8101</a></p>
+                    <p style="margin-top:12px"><a href="#negozi">Racalmuto</a> · Via Garibaldi, 166<br><a href="tel:+3909221978077">+39 0922 197 8077</a></p>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-h">Orari</p>
+{{- partialCached "orari-piede.html" . }}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <p>&copy; <span class="js-year">2026</span> Grandi Firme di Fucà. Tutti i diritti riservati.</p>
+            <p class="footer-links"><a href="privacy-policy.html">Privacy Policy</a><a href="cookie-policy.html">Cookie Policy</a><a href="terms-of-service.html">Termini di Servizio</a><a href="changelog.html">Changelog</a><button type="button" id="cookieGear" class="cookie-gear">Preferenze cookie</button></p>
+            <p class="footer-legal">Grandi Firme di Fucà è un'insegna di <strong>FORTUNA S.R.L.</strong> · P.IVA 03111700849 · Sede legale C.da Calminello snc, 92020 Racalmuto (AG)</p>
+            <p class="footer-legal">Gestionale del negozio: <a href="https://sartonero.it/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Sartonero</a></p>
+            <a href="https://www.emcdigitalsolutions.it" target="_blank" rel="noopener" title="Progettato e Sviluppato da EMC Digital Solutions" class="emc-credit"><span>Progettato e Sviluppato da</span> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" height="18"><defs><linearGradient id="emcG" x1="0" y1="0" x2="120" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#D4A84B"/><stop offset="45%" stop-color="#B8860B"/><stop offset="100%" stop-color="#f0ece2"/></linearGradient><linearGradient id="emcIG" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#D4A84B"/><stop offset="100%" stop-color="#B8860B"/></linearGradient></defs><path d="M4,4 H24 L32,8 L24,12 H4 A4,4 0 0,1 4,4Z" fill="url(#emcIG)"/><path d="M4,15 H20 L28,19 L20,23 H4 A4,4 0 0,1 4,15Z" fill="url(#emcIG)" opacity="0.85"/><path d="M4,26 H24 L32,30 L24,34 H4 A4,4 0 0,1 4,26Z" fill="url(#emcIG)"/><text x="46" y="27" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" font-weight="700" fill="url(#emcG)" letter-spacing="3">EMC</text></svg></a>
+        </div>
+    </div>
+</footer>
+
+<a href="https://wa.me/393331441730?text=Ciao!%20Vorrei%20informazioni%20su%20disponibilit%C3%A0%20e%20taglie." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Scrivici su WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+<a href="#top" id="backToTop" class="back-to-top" aria-label="Torna all’inizio della pagina"><svg class="ic" aria-hidden="true" style="transform:rotate(-90deg)"><use href="#i-arrow-right"/></svg></a>
+
+<dialog id="lightbox" class="lightbox" aria-label="Foto ingrandita">
+    <div class="lb-bar">
+        <span class="lb-count" aria-live="polite"></span>
+        <button class="lb-btn" type="button" data-lb-close aria-label="Chiudi"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="lb-stage">
+        <button class="lb-btn lb-prev" type="button" data-lb-prev aria-label="Foto precedente"><svg class="ic" aria-hidden="true"><use href="#i-chev-left"/></svg></button>
+        <img alt="" decoding="async">
+        <button class="lb-btn lb-next" type="button" data-lb-next aria-label="Foto successiva"><svg class="ic" aria-hidden="true"><use href="#i-chev-right"/></svg></button>
+    </div>
+    <p class="lb-cap"></p>
+</dialog>
+
+<div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Consenso cookie">
+    <div class="cookie-banner-inner">
+        <div class="cookie-banner-text">
+            Usiamo cookie tecnici necessari al funzionamento del sito e, solo con il tuo consenso, cookie di terze parti per mostrare le mappe dei negozi (Google Maps) e per statistiche di visita (Google Analytics). Puoi accettarli tutti o proseguire con i soli cookie necessari. Dettagli nella <a href="cookie-policy.html">Cookie Policy</a> e nella <a href="privacy-policy.html">Privacy Policy</a>.
+        </div>
+        <div class="cookie-banner-actions">
+            <button type="button" class="cookie-btn cookie-btn-accept" id="cookieAcceptAll">Accetta tutti</button>
+            <button type="button" class="cookie-btn cookie-btn-reject" id="cookieRejectAll">Solo necessari</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/main.js?v=3.6.0" defer></script>
+<script src="js/cookie-consent.js" defer></script>
+    <!-- Contact form: script ISOLATO, nessun backend: apre il programma di posta dell'utente (mailto). -->
+    <script>
+    (function(){
+      function init(){
+        var form=document.getElementById('contactForm');
+        if(!form) return;
+        var note=document.getElementById('formNote');
+        // Nessun server intermedio: il modulo apre il programma di posta dell'utente con il messaggio pronto.
+        var TO='info@grandifirmedifuca.it';
+        var OK='Si è aperto il tuo programma di posta con il messaggio pronto: controllalo e premi Invia. Se non si apre nulla, scrivici a '+TO+' o su WhatsApp.';
+        var REQ='Compila i campi obbligatori (nome, email e messaggio).';
+        var PRIV='Per inviare, accetta la Privacy Policy.';
+        function val(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+        function showToast(msg,type){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.className=type;setTimeout(function(){t.classList.add('show');},10);clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show');},6000);}
+        function showNote(type,msg){if(note){note.className='form-note '+type;note.textContent=msg;}showToast(msg,type);try{if(note)note.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}}
+        var btn=form.querySelector('button[type="submit"]');
+        var btnLabel=btn?btn.innerHTML:'';
+        form.addEventListener('submit',function(e){
+          e.preventDefault();
+          var honey=form.querySelector('[name="_honey"]');
+          if(honey&&honey.value) return;
+          var name=val('name'), email=val('email'), message=val('message'), phone=val('phone');
+          if(!name||!email||!message){showNote('err',REQ);return;}
+          var privacy=document.getElementById('privacy');
+          if(privacy&&!privacy.checked){showNote('err',PRIV);return;}
+          var corpo=message+'\n\n— '+name+'\nEmail: '+email+(phone?'\nTelefono: '+phone:'');
+          window.location.href='mailto:info@grandifirmedifuca.it?subject='+encodeURIComponent('Richiesta dal sito — '+name)+'&body='+encodeURIComponent(corpo);
+          showNote('ok',OK);
+        });
+      }
+      if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+    })();
+    </script>
+</body>
+</html>

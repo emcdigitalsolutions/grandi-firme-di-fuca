@@ -1,0 +1,49 @@
+aggiornate_al: "2026-11-22"
+racalmuto:
+  voto: 5
+  numero: 23
+  con_testo: 15
+grotte:
+  voto: 5
+  numero: 1
+recensioni:
+  - nome: Ignazia M.
+    negozio: Racalmuto
+    data: "2026-11-01"
+    stelle: 5
+    testo: Negozio ben assortito, capi eccezionali e personale ben preparato e cordiale
+  - nome: Lory
+    negozio: Racalmuto
+    data: "2026-11-01"
+    stelle: 5
+    testo: "Negozio fantastico con personale gentile e paziente.. assortimento di merce di grandi marche e prezzi super scontati.. grazie, tornerò!!!!!"
+  - nome: Marilena R.
+    negozio: Racalmuto
+    data: "2026-11-01"
+    stelle: 5
+    testo: "Gentilezza, professionalità e tanta disponibilità. Mi sono trovata davvero bene e sono rimasta molto soddisfatta. Consigliatissimo!"
+  - nome: Rita S.
+    negozio: Racalmuto
+    data: "2026-10-01"
+    stelle: 5
+    testo: Negozio super fornito, vestiti con un ottimo rapporto qualità prezzo.... personale disponibile e molto cortese....
+  - nome: Pietro M.
+    negozio: Racalmuto
+    data: "2026-10-01"
+    stelle: 5
+    testo: Negozio assortito con capi di qualità. Personale molto gentile e disponibile
+  - nome: Maria C.
+    negozio: Racalmuto
+    data: "2026-10-01"
+    stelle: 5
+    testo: "Ho trovato gentilezza, cortesia e qualità! Consiglio vivamente 😉"
+  - nome: Adriana P.
+    negozio: Racalmuto
+    data: "2026-11-01"
+    stelle: 5
+    testo: Negozio accogliente, ben assortito.
+  - nome: Rosalinda C.
+    negozio: Racalmuto
+    data: "2026-10-01"
+    stelle: 5
+    testo: Personale gentile ed efficiente. Tornerò volentieri

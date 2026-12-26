@@ -1,0 +1,5 @@
+{{- $o := partialCached "orari.html" . }}
+                    <p>{{ $o.giorni }}</p>
+{{- range $o.larghe }}
+                    <p>{{ . }}</p>
+{{- end -}}

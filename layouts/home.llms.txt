@@ -1,3 +1,4 @@
+{{- $U := site.BaseURL }}{{ $o := partialCached "orari.html" . }}{{ $x := partialCached "recensioni.html" . }}{{ $r := $x.r }}{{ $promo := partialCached "promo.html" . }}{{ $vetrine := partialCached "vetrine.html" . }}{{ $pg := . -}}
 # Grandi Firme di Fucà
 
 > Negozio di abbigliamento firmato per neonati, bambini e ragazzi da 0 a 16 anni, a prezzi outlet. Due negozi in provincia di Agrigento (Sicilia): Grotte e Racalmuto. Oltre trenta grandi firme, offerte in negozio, gift card online e carta fedeltà digitale.
@@ -5,16 +6,16 @@
 ## Negozi
 - Grotte (AG): Viale della Vittoria, 90 – 92020 Grotte – tel. +39 0922 197 8101
 - Racalmuto (AG): Via Garibaldi, 166 – 92020 Racalmuto – tel. +39 0922 197 8077
-- Orari (entrambi): lunedì – sabato 9:15 – 13:00 e 16:30 – 20:15
+- Orari (entrambi): {{ lower $o.giorni }} {{ delimit $o.larghe " e " }}{{ with $o.avviso }}. {{ .testo }}{{ end }}
 - WhatsApp: +39 333 144 1730 · Email: info@grandifirmedifuca.it · Facebook: https://www.facebook.com/grandi.firme.di.fuca.0.16/ · Instagram: https://www.instagram.com/grandifirmedifuca/
 
-## Recensioni dei clienti (Google, aggiornate al 22 novembre 2026)
-- Racalmuto: 5,0 su 5 con 23 recensioni su Google – https://maps.google.com/?cid=4953073081365237229
-- Grotte (aperto da poco): 5,0 su 5, prima recensione a ottobre 2026 – https://maps.google.com/?cid=7934354111700121042
+## Recensioni dei clienti (Google, aggiornate al {{ $x.al }})
+- Racalmuto: {{ $x.voto.racalmuto }} su 5 con {{ $r.racalmuto.numero }} recensioni su Google – https://maps.google.com/?cid=4953073081365237229
+- Grotte (aperto da poco): {{ $x.voto.grotte }} su 5 – https://maps.google.com/?cid=7934354111700121042
 - I clienti lodano la gentilezza e la disponibilità del personale, l’assortimento di grandi marche e i prezzi scontati. Testi completi in https://www.grandifirmedifuca.it/llms-full.txt e nella sezione «Dicono di noi» della home.
 
 ## Pagine principali
-- [Home](https://www.grandifirmedifuca.it/): sconti di Natale fino al 27 dicembre 2026 (30% + 20% e 50% + 20% su tanti articoli, 70% su alcuni capi, in negozio), novità Guess, piumini Blauer scontati del 30%, vetrina, offerte del momento, marchi, collezioni per età, negozi, domande frequenti, contatti
+- [Home](https://www.grandifirmedifuca.it/): {{ with $promo }}{{ .Title }} {{ .Params.titolo_oro }} ({{ .Params.etichetta }}), {{ end }}{{ range $vetrine }}{{ .titolo }} {{ .p.titolo_oro }}, {{ end }}notizie dal negozio, marchi, collezioni per età, negozi, domande frequenti, contatti
 - [Gift card](https://www.grandifirmedifuca.it/gift-card.html): buono regalo digitale da 10 a 500 €, pagamento online con Stripe, consegna via email, valido 12 mesi in entrambi i negozi
 - [Carta fedeltà](https://www.grandifirmedifuca.it/fidelity.html): registrazione gratuita, tessera digitale con codice QR, punti a ogni acquisto e buono al raggiungimento della soglia
 - [Privacy Policy](https://www.grandifirmedifuca.it/privacy-policy.html) · [Cookie Policy](https://www.grandifirmedifuca.it/cookie-policy.html) · [Termini di Servizio](https://www.grandifirmedifuca.it/terms-of-service.html)

@@ -1,0 +1,75 @@
+# Grandi Firme di Fucà. Le pagine restano agli indirizzi di sempre (…/gift-card.html).
+baseURL = "https://www.grandifirmedifuca.it/"
+locale = "it"
+defaultContentLanguage = "it"
+title = "Grandi Firme di Fucà"
+timeZone = "Europe/Rome"
+uglyURLs = true
+enableGitInfo = true
+disableKinds = ["section", "taxonomy", "term", "rss"]
+
+[markup.goldmark.renderer]
+  unsafe = false
+  hardWraps = true
+[markup.goldmark.extensions.typographer]
+  disable = true
+
+[imaging]
+  resampleFilter = "Lanczos"
+[imaging.jpeg]
+  quality = 82
+[imaging.webp]
+  quality = 82
+
+[outputs]
+  home = ["html", "llms", "llmsfull"]
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+[outputFormats.llmsfull]
+  mediaType = "text/plain"
+  baseName = "llms-full"
+  isPlainText = true
+  notAlternative = true
+
+# Vetrine, promozioni e notizie si vedono nella home: non hanno una pagina propria
+[[cascade]]
+  [cascade.build]
+    render = "never"
+  [cascade.target]
+    path = "{/vetrine/**,/promozioni/**,/notizie/**}"
+
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "css"
+    target = "static/css"
+  [[module.mounts]]
+    source = "js"
+    target = "static/js"
+    files = ["! **.bak"]
+  [[module.mounts]]
+    source = "fonts"
+    target = "static/fonts"
+  # Le foto stanno tutte in images/: online vanno solo quelle usate, già ridotte…
+  [[module.mounts]]
+    source = "images"
+    target = "assets/images"
+  # …più queste, richiamate per nome dalle pagine
+  [[module.mounts]]
+    source = "images"
+    target = "static/images"
+    files = ["logo-grandi-firme-di-fuca-160.webp", "marmo-avorio.webp", "og-grandi-firme-di-fuca.jpg", "473363115_122109297818690618_4465295935468427392_n.jpg"]

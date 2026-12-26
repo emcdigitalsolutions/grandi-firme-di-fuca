@@ -1,0 +1,2 @@
+{{- /* Data -> "2026-12-27" (vuoto se manca), sia che arrivi come testo sia come data */ -}}
+{{- $o := "" }}{{ with . }}{{ $o = (time.AsTime .).Format "2006-01-02" }}{{ end }}{{ return $o -}}

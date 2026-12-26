@@ -1,0 +1,4 @@
+{{- $r := hugo.Data.recensioni -}}
+{{- $v := dict }}{{ range $k := slice "racalmuto" "grotte" }}{{ $v = merge $v (dict $k (lang.FormatNumberCustom 1 (index $r $k).voto "- , .")) }}{{ end -}}
+{{- $al := time.Format ":date_long" (time.AsTime $r.aggiornate_al) -}}
+{{- return dict "r" $r "voto" $v "al" $al -}}

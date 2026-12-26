@@ -1,0 +1,10 @@
+{{- /* Vetrine da mostrare, in ordine, ognuna con i soli prodotti ancora validi */ -}}
+{{- $v := slice -}}
+{{- range sort (where site.RegularPages "Section" "vetrine") "Params.order" -}}
+  {{- $p := slice }}{{ range .Params.prodotti }}{{ if partial "attivo.html" (dict "al" .al) }}{{ $p = $p | append . }}{{ end }}{{ end -}}
+  {{- if and $p (partial "attivo.html" .Params) -}}
+    {{- $id := .File.ContentBaseName }}{{ if in (slice "top" "main" "marchi" "brand" "natale" "stagione" "negozio" "chi-siamo" "vetrina" "recensioni" "collezioni" "gift-card" "negozi" "news" "faq" "contatti" "footer" "promozione" "promozioni") $id }}{{ $id = printf "%s-vetrina" $id }}{{ end -}}
+    {{- $v = $v | append (dict "id" $id "p" .Params "titolo" .Title "prodotti" $p) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $v -}}

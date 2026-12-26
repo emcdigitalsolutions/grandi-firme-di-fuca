@@ -1,0 +1,7 @@
+{{- /* <picture>. dict "f" foto "alt" testo "sizes" … ["subito" true] ["taglio" "alto|basso"] */ -}}
+{{- $st := "" }}{{ if eq .taglio "alto" }}{{ $st = "object-position: 50% 20%" }}{{ else if eq .taglio "basso" }}{{ $st = "object-position: 50% 80%" }}{{ end -}}
+{{- if .subito -}}
+<picture><source type="image/webp" srcset="{{ .f.webp }}" sizes="{{ .sizes }}"><img src="{{ .f.jpg }}"{{ with $st }} style="{{ . | safeCSS }}"{{ end }} width="{{ .f.w }}" height="{{ .f.h }}" alt="{{ .alt }}"{{ if .prima }} fetchpriority="high"{{ end }} decoding="async"></picture>
+{{- else -}}
+<picture class="js-lazy"><source type="image/webp" data-srcset="{{ .f.webp }}" sizes="{{ .sizes }}"><img data-src="{{ .f.jpg }}"{{ with $st }} style="{{ . | safeCSS }}"{{ end }} width="{{ .f.w }}" height="{{ .f.h }}" alt="{{ .alt }}" decoding="async"></picture><noscript><img src="{{ .f.jpg }}" width="{{ .f.w }}" height="{{ .f.h }}" alt="{{ .alt }}" loading="lazy"></noscript>
+{{- end -}}

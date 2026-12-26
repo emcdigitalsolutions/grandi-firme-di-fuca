@@ -1,0 +1,9 @@
+{{- /* Domande: le prime due e l'ultima si compongono da sole (contatti, orari, recensioni) */ -}}
+{{- $o := partialCached "orari.html" . -}}{{- $x := partialCached "recensioni.html" . -}}{{- $r := $x.r -}}
+{{- $gr := cond (gt $r.grotte.numero 1) (printf "%s su 5 con %d recensioni" (string $r.grotte.voto | replaceRE `\.` ",") (int $r.grotte.numero)) (printf "%s su 5 (aperto da poco)" (string $r.grotte.voto | replaceRE `\.` ",")) -}}
+{{- $d := slice
+  (dict "domanda" "Dove si trovano i negozi Grandi Firme di Fucà?" "risposta" "Abbiamo due negozi in provincia di Agrigento: a **Grotte** in Viale della Vittoria 90 (tel. [+39 0922 197 8101](tel:+3909221978101)) e a **Racalmuto** in Via Garibaldi 166 (tel. [+39 0922 197 8077](tel:+3909221978077)).")
+  (dict "domanda" "Quali sono gli orari di apertura?" "risposta" (printf "%s%s" $o.faq (cond (ne $o.avviso "") (printf " %s" (index (or $o.avviso dict) "testo")) ""))) -}}
+{{- $d = $d | append hugo.Data.domande.domande -}}
+{{- $d = $d | append (dict "domanda" "Che recensioni ha Grandi Firme di Fucà?" "risposta" (printf "Le recensioni dei clienti sono su Google: il negozio di **Racalmuto** ha una valutazione di **%s su 5 con %d recensioni**, il negozio di **Grotte** %s. I clienti apprezzano soprattutto la gentilezza e la disponibilità del personale, l’assortimento di grandi marche e i prezzi scontati. Le trovi nella sezione [Dicono di noi](#recensioni) e su Google Maps ([Racalmuto](https://maps.google.com/?cid=4953073081365237229), [Grotte](https://maps.google.com/?cid=7934354111700121042)). Valutazioni aggiornate al %s." (string $r.racalmuto.voto | replaceRE `\.` ",") (int $r.racalmuto.numero) $gr $x.al)) -}}
+{{- return $d -}}

@@ -1,0 +1,15 @@
+{{- /* Tutte le forme in cui compaiono gli orari, da data/orari.yaml */ -}}
+{{- $o := hugo.Data.orari -}}{{- $g := split ($o.giorni | default "1-6") "-" -}}{{- $a := int (index $g 0) }}{{ $z := int (index $g 1) -}}
+{{- $it := slice "" "lunedì" "martedì" "mercoledì" "giovedì" "venerdì" "sabato" "domenica" -}}
+{{- $en := slice "" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday" -}}
+{{- $giorni := slice }}{{ range seq $a $z }}{{ $giorni = $giorni | append (index $en .) }}{{ end -}}
+{{- $f := slice (slice $o.mattina_apre $o.mattina_chiude) (slice $o.pomeriggio_apre $o.pomeriggio_chiude) -}}
+{{- if $o.continuato }}{{ $f = slice (slice $o.mattina_apre $o.pomeriggio_chiude) }}{{ end -}}
+{{- $larghe := slice }}{{ $strette := slice }}{{ $faq := slice }}{{ $ld := slice -}}
+{{- range $f -}}
+  {{- $larghe = $larghe | append (delimit . " – ") }}{{ $strette = $strette | append (delimit . "–") }}{{ $faq = $faq | append (printf "dalle %s alle %s" (index . 0) (index . 1)) -}}
+  {{- $ld = $ld | append (dict "@type" "OpeningHoursSpecification" "dayOfWeek" $giorni "opens" (printf "%05s" (index . 0)) "closes" (printf "%05s" (index . 1))) -}}
+{{- end -}}
+{{- $avviso := "" }}{{ with $o.avviso }}{{ if and .testo (partial "attivo.html" (dict "al" .al)) }}{{ $avviso = . }}{{ end }}{{ end -}}
+{{- $da := index $it $a }}{{ $aa := index $it $z -}}
+{{- return dict "giorni" (printf "%s – %s" (strings.FirstUpper $da) $aa) "brevi" (printf "%s–%s" (title (substr $da 0 3)) (title (substr $aa 0 3))) "faq" (printf "Siamo aperti dal %s %s %s, %s." $da (cond (eq $aa "domenica") "alla" "al") $aa (delimit $faq " e ")) "larghe" $larghe "strette" $strette "ld" $ld "avviso" $avviso -}}

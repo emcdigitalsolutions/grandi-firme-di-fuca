@@ -1,0 +1,13 @@
+{
+  "name": "grandi-firme-di-fuca",
+  "private": true,
+  "description": "Sito di Grandi Firme di Fucà (Hugo + pannello Sveltia CMS)",
+  "scripts": {
+    "build": "hugo --gc --cleanDestinationDir",
+    "sito": "hugo server --port 1378 --disableFastRender",
+    "verifica": "node strumenti/verifica.mjs public",
+    "prova": "npm run build && npm run verifica"
+  },
+  "devDependencies": { "hugo-extended": "0.166.0" },
+  "engines": { "node": ">=22" }
+}
